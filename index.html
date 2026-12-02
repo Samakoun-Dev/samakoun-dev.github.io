@@ -1,992 +1,488 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Portfolio de Samakoun Kamissoko - Cybersécurité, réseaux, IA, développement web.">
-  <title>Samakoun Kamissoko | Portfolio</title>
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.1/css/all.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Samakoun Kamissoko – Administration systèmes, réseaux et cybersécurité</title>
+  <meta name="description" content="Portfolio de Samakoun Kamissoko, étudiant en Bachelor 3 Administrateur systèmes, réseaux et cybersécurité à l’IMIE Paris. Recherche d’une alternance ou d’un stage.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Samakoun Kamissoko – Administration systèmes, réseaux et cybersécurité">
+  <meta property="og:description" content="Étudiant en Bachelor 3 Administrateur systèmes, réseaux et cybersécurité (IMIE Paris). Recherche d’une alternance ou d’un stage.">
+  <meta property="og:url" content="https://samakoun-dev.github.io/">
+  <meta property="og:image" content="https://samakoun-dev.github.io/image2.jpeg">
+  <link rel="icon" href="data:,">
 
-  <!-- ===== PARTICLES.JS ===== -->
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!--
+    Statistiques de visites (facultatif, respectueux de la vie privée, sans cookie) :
+    1. Crée un compte gratuit sur goatcounter.com et choisis un code (par exemple "samakoun").
+    2. Remplace VOTRECODE ci-dessous, puis supprime les balises de commentaire autour du script.
+    <script data-goatcounter="https://VOTRECODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  -->
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --ink: #14202b;
+      --muted: #566474;
+      --rule: #d8dee5;
+      --accent: #1d5d8c;
+      --accent-ink: #ffffff;
     }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f151b;
+      --ink: #e6ebf0;
+      --muted: #9aa7b4;
+      --rule: #27333e;
+      --accent: #6cb0de;
+      --accent-ink: #0f151b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0f151b;
+        --ink: #e6ebf0;
+        --muted: #9aa7b4;
+        --rule: #27333e;
+        --accent: #6cb0de;
+        --accent-ink: #0f151b;
+      }
+    }
+
+    [data-lang="fr"] .en,
+    [data-lang="en"] .fr { display: none; }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
-      overflow-x: hidden;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    #particles-js {
-      position: fixed;
-      width: 100%;
-      height: 100%;
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
       top: 0;
-      left: 0;
-      z-index: -1;
-      background: #f8fafc;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: .5rem 1rem;
     }
+    .skip:focus { left: 0; z-index: 10; }
 
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 0.6s ease forwards;
-    }
-    .fade-in:nth-child(2) { animation-delay: 0.1s; }
-    .fade-in:nth-child(3) { animation-delay: 0.2s; }
-    .fade-in:nth-child(4) { animation-delay: 0.3s; }
+    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
 
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: .5rem;
+      padding: 1rem 0 0;
     }
-
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #2d3b5a 100%);
-      color: white;
-      padding: 3rem 2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
-      background-size: 300% 100%;
-      animation: gradientMove 4s ease infinite;
-    }
-
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .profile-pic {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #3b82f6;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-      transition: 0.3s;
-    }
-    .profile-pic:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
-    }
-
-    header h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      margin-top: 0.5rem;
-      background: linear-gradient(90deg, #f8fafc, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    header p {
-      font-size: 1.2rem;
-      color: #94a3b8;
-      margin-top: 0.2rem;
-      min-height: 2.5rem;
-    }
-
-    .lang-switch {
-      position: absolute;
-      top: 1.5rem;
-      right: 2rem;
-      background: rgba(255,255,255,0.08);
-      padding: 0.3rem 1rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.1);
+    .tool {
+      font: inherit;
+      font-size: .875rem;
+      background: none;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: .3rem .75rem;
       cursor: pointer;
-      transition: 0.3s;
-      z-index: 10;
     }
-    .lang-switch:hover {
-      background: #3b82f6;
-      color: white;
-    }
+    .tool:hover { border-color: var(--accent); }
 
-    .badge-container {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 1.2rem;
-    }
-
-    .badge {
-      background: rgba(255,255,255,0.06);
-      padding: 0.3rem 1.2rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.06);
-      transition: 0.3s;
-      cursor: default;
-    }
-    .badge:hover {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: #3b82f6;
-      color: white;
-      transform: translateY(-2px);
-    }
-    .badge i {
-      color: #3b82f6;
-      margin-right: 6px;
-    }
-
-    .clock {
-      margin-top: 1.5rem;
-      font-size: 1.1rem;
-      color: #94a3b8;
-      background: rgba(255,255,255,0.04);
-      display: inline-block;
-      padding: 0.4rem 1.8rem;
-      border-radius: 50px;
-      border: 1px solid rgba(255,255,255,0.06);
-      font-weight: 300;
-      letter-spacing: 1px;
-    }
-    .clock i {
-      color: #3b82f6;
-      margin-right: 10px;
-    }
-
-    .view-counter {
-      font-size: 0.9rem;
-      color: #64748b;
-      margin-top: 1rem;
-    }
-    .view-counter i {
-      color: #3b82f6;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    section {
-      padding: 2.8rem 0;
-      border-bottom: 1px solid #e2e8f0;
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(4px);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-    }
-    section:last-of-type { border-bottom: none; }
-
-    h2 {
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-    h2 i {
-      color: #3b82f6;
-      font-size: 1.5rem;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-    li {
-      padding: 0.5rem 0;
-      border-bottom: 1px solid #f1f5f9;
-      display: flex;
-      gap: 0.8rem;
-      align-items: flex-start;
-    }
-    li i {
-      color: #3b82f6;
-      margin-top: 0.2rem;
-    }
-
-    .project-grid {
+    .hero {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: white;
-      border-radius: 16px;
-      padding: 1.5rem;
-      border: 1px solid #e2e8f0;
-      transition: 0.25s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: #3b82f6;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-    }
-    .project-card i {
-      font-size: 1.8rem;
-      color: #3b82f6;
-      margin-bottom: 0.5rem;
-    }
-
-    .experience-block {
-      margin-bottom: 2rem;
-      padding-left: 1.2rem;
-      border-left: 3px solid #3b82f6;
-      transition: 0.2s;
-    }
-    .experience-block:hover {
-      border-left-color: #8b5cf6;
-      padding-left: 1.5rem;
-    }
-    .experience-block h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .experience-block .date {
-      font-weight: 400;
-      color: #64748b;
-      font-size: 0.9rem;
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-    .experience-block ul li {
-      padding: 0.2rem 0;
-      border-bottom: none;
-      display: flex;
-      gap: 0.8rem;
-    }
-
-    .interests-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-    .interests-grid div {
-      background: white;
-      padding: 0.6rem 1.2rem;
-      border-radius: 50px;
-      border: 1px solid #e2e8f0;
-      font-weight: 500;
-      transition: 0.3s;
-    }
-    .interests-grid div:hover {
-      background: #0f172a;
-      color: white;
-      border-color: #0f172a;
-    }
-    .interests-grid i {
-      color: #3b82f6;
-      margin-right: 8px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .contact-links a {
-      background: white;
-      padding: 0.5rem 1.5rem;
-      border-radius: 50px;
-      border: 1px solid #e2e8f0;
-      color: #1e293b;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
+      grid-template-columns: 9rem 1fr;
+      gap: 2rem;
       align-items: center;
-      gap: 10px;
-      transition: 0.2s;
+      padding: 2.5rem 0 3rem;
     }
-    .contact-links a:hover {
-      background: #0f172a;
-      color: white;
-      border-color: #0f172a;
-      transform: translateY(-3px);
+    .hero img {
+      width: 9rem;
+      height: 11rem;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
     }
-    .contact-links a i {
-      color: #3b82f6;
+    h1 {
+      margin: 0 0 .75rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
+    .lead { margin: 0 0 1.25rem; max-width: 38rem; font-size: 1.125rem; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+    .btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: 4px;
+    }
+    .btn:hover { opacity: .9; }
 
-    .cv-btn {
-      background: #3b82f6 !important;
-      color: white !important;
-      border: none !important;
+    .row {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--rule);
     }
-    .cv-btn i {
-      color: white !important;
+    .row > h2 {
+      margin: 0;
+      font-size: 1rem;
+      align-self: start;
+      position: sticky;
+      top: 1rem;
     }
-    .cv-btn:hover {
-      background: #1e4f8a !important;
-    }
+    .row p { margin: 0 0 .9rem; max-width: 40rem; }
+    .row p:last-child { margin-bottom: 0; }
+
+    h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+    .meta { margin: .1rem 0 .4rem; color: var(--muted); font-size: .9rem; }
+    .group { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; font-weight: 600; }
+    .group:not(:first-child) { margin-top: 1.75rem; }
+    .muted { color: var(--muted); }
+
+    dl.skills { display: grid; grid-template-columns: 10rem 1fr; gap: .45rem 1.25rem; margin: 0; }
+    dl.skills dt { font-weight: 600; }
+    dl.skills dd { margin: 0; }
+
+    .project { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+    .project:last-of-type { margin-bottom: 1.25rem; }
+    .project p { margin: .3rem 0 0; max-width: 40rem; }
+    .project .tech { color: var(--muted); font-size: .9rem; }
+
+    .job { margin-bottom: 1.5rem; }
+    .job ul, .plain { margin: .4rem 0 0; padding-left: 1.1rem; }
+    .job li, .plain li { margin: .1rem 0; }
+    .plain { list-style: none; padding-left: 0; }
+
+    .info { display: grid; grid-template-columns: 10rem 1fr; gap: .45rem 1.25rem; margin: 0; }
+    .info dt { font-weight: 600; }
+    .info dd { margin: 0; }
 
     footer {
-      background: #0f172a;
-      color: #94a3b8;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      margin-top: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-    footer strong {
-      color: white;
+      border-top: 1px solid var(--rule);
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: .9rem;
     }
 
-    @media (max-width: 640px) {
-      header h1 { font-size: 2rem; }
-      section { padding: 1.5rem; }
-    }
-    /* ===== DARK TOGGLE ===== */
-    .dark-toggle {
-      position: absolute;
-      top: 1.5rem;
-      left: 2rem;
-      background: rgba(255,255,255,0.08);
-      padding: 0.4rem 0.9rem;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.1);
-      cursor: pointer;
-      transition: 0.3s;
-      z-index: 10;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .dark-toggle:hover {
-      background: #3b82f6;
-      color: white;
-    }
-    
-    /* ===== DARK MODE ===== */
-    body.dark-mode {
-      background: #0f172a;
-      color: #e2e8f0;
-    }
-    
-    body.dark-mode #particles-js {
-      background: #0f172a;
-    }
-    
-    body.dark-mode section {
-      background: rgba(30, 41, 59, 0.85);
-      backdrop-filter: blur(4px);
-      border-bottom: 1px solid #1e293b;
-    }
-    
-    body.dark-mode .project-card {
-      background: #1e293b;
-      border-color: #334155;
-      color: #e2e8f0;
-    }
-    
-    body.dark-mode .project-card i {
-      color: #60a5fa;
-    }
-    
-    body.dark-mode .badge {
-      border-color: #334155;
-    }
-    
-    body.dark-mode .badge:hover {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: #3b82f6;
-    }
-    
-    body.dark-mode .interests-grid div {
-      background: #1e293b;
-      border-color: #334155;
-      color: #e2e8f0;
-    }
-    
-    body.dark-mode .interests-grid div:hover {
-      background: #3b82f6;
-      color: white;
-    }
-    
-    body.dark-mode .contact-links a {
-      background: #1e293b;
-      border-color: #334155;
-      color: #e2e8f0;
-    }
-    
-    body.dark-mode .contact-links a:hover {
-      background: #3b82f6;
-      color: white;
-      border-color: #3b82f6;
-    }
-    
-    body.dark-mode .experience-block ul li {
-      border-bottom: none;
-    }
-    
-    body.dark-mode .experience-block ul li i {
-      color: #60a5fa;
-    }
-    
-    body.dark-mode .view-counter,
-    body.dark-mode .clock {
-      color: #94a3b8;
-    }
-    
-    body.dark-mode .lang-switch {
-      border-color: #334155;
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 15px;
-    }
-  
-    .project-tags span {
-      font-size: 0.75rem;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: rgba(0, 150, 255, 0.12);
-      border: 1px solid rgba(0, 150, 255, 0.3);
-    }
-  
-    .project-status {
-      display: inline-block;
-      margin-top: 15px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      opacity: 0.8;
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.5rem; }
+      .hero img { width: 7.5rem; height: 9rem; }
+      .row { grid-template-columns: 1fr; gap: .75rem; }
+      .row > h2 { position: static; }
+      dl.skills, .info { grid-template-columns: 1fr; gap: 0; }
+      dl.skills dd, .info dd { margin-bottom: .6rem; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#contenu"><span class="fr">Aller au contenu</span><span class="en">Skip to content</span></a>
 
-<!-- ===== PARTICULES ===== -->
-<div id="particles-js"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="tool" id="theme-toggle" type="button"></button>
+      <button class="tool" id="lang-toggle" type="button"></button>
+    </div>
 
-<header>
-  <span class="lang-switch" onclick="toggleLang()">🇫🇷 FR / 🇬🇧 EN</span>
-  <button class="dark-toggle" onclick="toggleDarkMode()" title="Basculer en mode sombre">
-   <i class="fas fa-moon"></i>
-  </button>
+    <header class="hero">
+      <img src="image2.jpeg" alt="Portrait de Samakoun Kamissoko" width="144" height="176">
+      <div>
+        <h1>Samakoun Kamissoko</h1>
+        <p class="lead fr">Étudiant en Bachelor 3 Administrateur systèmes, réseaux et cybersécurité à l’IMIE Paris. Je recherche une alternance ou un stage en administration systèmes, réseaux et cybersécurité.</p>
+        <p class="lead en">Third-year Bachelor’s student in Systems, Networks and Cybersecurity Administration at IMIE Paris. I am looking for a work-study placement or an internship in systems administration, networking and cybersecurity.</p>
+        <div class="links">
+          <a class="btn" href="cv-samakoun-kamissoko.pdf"><span class="fr">Télécharger mon CV</span><span class="en">Download my résumé</span></a>
+          <a href="https://github.com/Samakoun-Dev" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/samakoun-kamissoko-a25248355" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:sk7706688@gmail.com">sk7706688@gmail.com</a>
+        </div>
+      </div>
+    </header>
 
-  <img src="image2.jpeg" alt="Samakoun Kamissoko" class="profile-pic">
-  <h1>Samakoun Kamissoko</h1>
+    <main id="contenu">
 
-  <!-- Effet typing -->
-  <p id="typing"></p>
+      <section class="row" id="about">
+        <h2><span class="fr">À propos</span><span class="en">About</span></h2>
+        <div>
+          <p class="fr">Je suis titulaire d’une Licence en Sciences Mathématiques et Informatiques (SMI) de la Faculté des Sciences de Meknès (Université Moulay Ismaïl, Maroc). Je prépare actuellement le Bachelor 3 Administrateur systèmes, réseaux et cybersécurité à l’IMIE Paris.</p>
+          <p class="en">I hold a Bachelor’s degree in Mathematics and Computer Science (SMI) from the Faculty of Sciences of Meknes (Moulay Ismail University, Morocco). I am currently studying for the third-year Bachelor’s in Systems, Networks and Cybersecurity Administration at IMIE Paris.</p>
+          <p class="fr">Mon projet de fin d’études portait sur un système de détection d’intrusions réseau fondé sur le machine learning. Je souhaite poursuivre dans l’administration d’infrastructures et la sécurité des réseaux.</p>
+          <p class="en">My final-year project was a network intrusion detection system based on machine learning. I want to build my career in infrastructure administration and network security.</p>
+        </div>
+      </section>
 
-  <div class="badge-container">
-    <span class="badge"><i class="fas fa-shield-alt"></i> Cybersécurité</span>
-    <span class="badge"><i class="fas fa-network-wired"></i> Réseaux</span>
-    <span class="badge"><i class="fas fa-robot"></i> Robotique</span>
-    <span class="badge"><i class="fas fa-code"></i> C/Python/Java</span>
-    <span class="badge"><i class="fas fa-database"></i> SQL / JEE</span>
+      <section class="row" id="skills">
+        <h2><span class="fr">Compétences</span><span class="en">Skills</span></h2>
+        <div>
+          <!--
+            À vérifier : ne garde dans la première liste que ce que tu peux illustrer par un projet ou un TP.
+            Déplace dans « Notions » (ou supprime) tout ce que tu ne pourrais pas expliquer en entretien.
+          -->
+          <p class="group"><span class="fr">Mises en pratique dans mes projets</span><span class="en">Used in my projects</span></p>
+          <dl class="skills">
+            <dt><span class="fr">Réseaux</span><span class="en">Networking</span></dt>
+            <dd>TCP/IP, IPv4, IPv6, Cisco Packet Tracer, Wireshark</dd>
+            <dt><span class="fr">Sécurité</span><span class="en">Security</span></dt>
+            <dd><span class="fr">Détection d’intrusions (IDS), analyse du trafic réseau</span><span class="en">Intrusion detection (IDS), network traffic analysis</span></dd>
+            <dt><span class="fr">Programmation</span><span class="en">Programming</span></dt>
+            <dd><span class="fr">Python, Java (architecture MVC), SQL, modélisation UML</span><span class="en">Python, Java (MVC architecture), SQL, UML modeling</span></dd>
+            <dt>Machine learning</dt>
+            <dd>scikit-learn, pandas, Matplotlib, Seaborn</dd>
+            <dt>Web</dt>
+            <dd>HTML, CSS, JavaScript, PHP</dd>
+            <dt><span class="fr">Outils</span><span class="en">Tools</span></dt>
+            <dd>Git, GitHub</dd>
+          </dl>
+
+          <p class="group"><span class="fr">Notions et en cours d’acquisition</span><span class="en">Foundations and in progress</span></p>
+          <dl class="skills">
+            <dt><span class="fr">Systèmes</span><span class="en">Systems</span></dt>
+            <dd><span class="fr">Administration Windows et Linux, virtualisation, Bash</span><span class="en">Windows and Linux administration, virtualization, Bash</span></dd>
+            <dt><span class="fr">Sécurité réseau</span><span class="en">Network security</span></dt>
+            <dd><span class="fr">Pare-feux, VPN</span><span class="en">Firewalls, VPN</span></dd>
+            <dt><span class="fr">Autres</span><span class="en">Other</span></dt>
+            <dd>C, C++, JEE, Docker, Arduino</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="row" id="projects">
+        <h2><span class="fr">Projets</span><span class="en">Projects</span></h2>
+        <div>
+          <article class="project">
+            <h3><span class="fr">Système de détection d’intrusions réseau (IDS)</span><span class="en">Network intrusion detection system (IDS)</span></h3>
+            <p class="meta"><span class="fr">Projet de fin d’études, 2025</span><span class="en">Final-year project, 2025</span></p>
+            <p class="fr">Conception d’un système de détection d’intrusions fondé sur le machine learning. Comparaison de quatre modèles (Random Forest, KNN, SVM, MLP) entraînés sur le jeu de données NSL-KDD, et interface graphique Tkinter pour analyser un fichier de connexions et produire un rapport HTML.</p>
+            <p class="en">Design of an intrusion detection system based on machine learning. Four models (Random Forest, KNN, SVM, MLP) trained on the NSL-KDD dataset and compared, plus a Tkinter graphical interface to analyze a file of connections and produce an HTML report.</p>
+            <p class="tech">Python, scikit-learn, pandas, Tkinter</p>
+            <p><a href="https://github.com/Samakoun-Dev/ids-nsl-kdd" target="_blank" rel="noopener"><span class="fr">Présentation du projet sur GitHub</span><span class="en">Project overview on GitHub</span></a> <span class="muted fr">(code source disponible sur demande)</span><span class="muted en">(source code available on request)</span></p>
+          </article>
+
+          <article class="project">
+            <h3><span class="fr">Configuration et routage IPv6</span><span class="en">IPv6 configuration and routing</span></h3>
+            <p class="meta"><span class="fr">Travaux pratiques</span><span class="en">Lab work</span></p>
+            <p class="fr">Simulation d’une infrastructure réseau IPv6 avec Cisco Packet Tracer : adressage, configuration des équipements et routage entre sous-réseaux.</p>
+            <p class="en">Simulation of an IPv6 network infrastructure with Cisco Packet Tracer: addressing, device configuration and routing between subnets.</p>
+            <p class="tech">IPv6, TCP/IP, Cisco Packet Tracer</p>
+          </article>
+
+          <article class="project">
+            <h3><span class="fr">Analyse du trafic réseau avec Wireshark</span><span class="en">Network traffic analysis with Wireshark</span></h3>
+            <p class="meta"><span class="fr">Travaux pratiques</span><span class="en">Lab work</span></p>
+            <p class="fr">Capture et analyse de paquets : observation des échanges, identification des protocoles et utilisation de filtres.</p>
+            <p class="en">Packet capture and analysis: observing exchanges, identifying protocols and using filters.</p>
+            <p class="tech">Wireshark, TCP/IP</p>
+          </article>
+
+          <article class="project">
+            <h3><span class="fr">Application de gestion de projets en Java</span><span class="en">Project management application in Java</span></h3>
+            <p class="meta"><span class="fr">Projet académique</span><span class="en">Academic project</span></p>
+            <p class="fr">Application structurée selon l’architecture Modèle-Vue-Contrôleur (MVC) : programmation orientée objet et séparation des responsabilités.</p>
+            <p class="en">Application structured according to the Model-View-Controller (MVC) architecture: object-oriented programming and separation of concerns.</p>
+            <p class="tech">Java, MVC</p>
+          </article>
+
+          <article class="project">
+            <h3><span class="fr">Modélisation et conception UML</span><span class="en">UML modeling and design</span></h3>
+            <p class="meta"><span class="fr">Projet académique</span><span class="en">Academic project</span></p>
+            <p class="fr">Diagrammes UML représentant les fonctionnalités, les interactions et la structure d’applications.</p>
+            <p class="en">UML diagrams representing the features, interactions and structure of applications.</p>
+            <p class="tech">UML</p>
+          </article>
+
+          <article class="project">
+            <h3><span class="fr">Projets de développement web</span><span class="en">Web development projects</span></h3>
+            <p class="meta"><span class="fr">Projets personnels et académiques</span><span class="en">Personal and academic projects</span></p>
+            <p class="fr">Création d’interfaces et intégration de fonctionnalités côté client et côté serveur.</p>
+            <p class="en">Interface design and client-side and server-side features.</p>
+            <p class="tech">HTML, CSS, JavaScript, PHP</p>
+          </article>
+
+          <p class="muted fr">Les autres projets seront présentés sur <a href="https://github.com/Samakoun-Dev" target="_blank" rel="noopener">GitHub</a> avec leur documentation.</p>
+          <p class="muted en">The other projects will be published on <a href="https://github.com/Samakoun-Dev" target="_blank" rel="noopener">GitHub</a> with their documentation.</p>
+        </div>
+      </section>
+
+      <section class="row" id="experience">
+        <h2><span class="fr">Expérience</span><span class="en">Experience</span></h2>
+        <div>
+          <p class="group"><span class="fr">En informatique</span><span class="en">In IT</span></p>
+
+          <div class="job">
+            <h3><span class="fr">Technicien réseau, Pijitel</span><span class="en">Network technician, Pijitel</span></h3>
+            <p class="meta">2024</p>
+            <p class="fr">Installation, maintenance et diagnostic des équipements réseau.</p>
+            <p class="en">Installation, maintenance and troubleshooting of network equipment.</p>
+            <ul>
+              <li><span class="fr">Installation et configuration des équipements</span><span class="en">Installing and configuring equipment</span></li>
+              <li><span class="fr">Diagnostic et résolution d’incidents</span><span class="en">Diagnosing and resolving incidents</span></li>
+              <li><span class="fr">Assistance technique aux utilisateurs</span><span class="en">Technical support for users</span></li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3><span class="fr">Développeur web, LP DEFI</span><span class="en">Web developer, LP DEFI</span></h3>
+            <p class="meta">2022</p>
+            <p class="fr">Création d’une page de vente en ligne et maintenance d’applications web.</p>
+            <p class="en">Built an online sales page and maintained web applications.</p>
+            <ul>
+              <li><span class="fr">Conception et développement front-end et back-end</span><span class="en">Front-end and back-end design and development</span></li>
+              <li><span class="fr">Maintenance et optimisation des applications</span><span class="en">Application maintenance and optimization</span></li>
+              <li><span class="fr">Collaboration avec l’équipe projet</span><span class="en">Collaboration with the project team</span></li>
+            </ul>
+          </div>
+
+          <p class="group"><span class="fr">Autres expériences</span><span class="en">Other experience</span></p>
+
+          <div class="job">
+            <h3><span class="fr">Courtier en assurance, Provelia Assurance</span><span class="en">Insurance broker, Provelia Assurance</span></h3>
+            <p class="meta"><span class="fr">2026, en cours</span><span class="en">2026, ongoing</span></p>
+            <p class="fr">Conseil personnalisé aux clients pour leurs contrats auto, moto et habitation.</p>
+            <p class="en">Personalized advice to clients on car, motorcycle and home insurance contracts.</p>
+            <ul>
+              <li><span class="fr">Analyse des besoins et proposition de solutions adaptées</span><span class="en">Needs analysis and tailored recommendations</span></li>
+              <li><span class="fr">Gestion des appels entrants et sortants, relation client</span><span class="en">Handling inbound and outbound calls, client relations</span></li>
+              <li><span class="fr">Négociation et conclusion de contrats</span><span class="en">Negotiation and closing contracts</span></li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3><span class="fr">Agent commercial et contrôle qualité, AccèsTéléservices</span><span class="en">Sales agent and quality control, AccèsTéléservices</span></h3>
+            <p class="meta">2025</p>
+            <p class="fr">Dispositif de prime alimentaire et de protection juridique, avec contrôle qualité des appels.</p>
+            <p class="en">Food allowance and legal protection scheme, with call quality control.</p>
+            <ul>
+              <li><span class="fr">Présentation claire et conforme des offres</span><span class="en">Clear and compliant presentation of offers</span></li>
+              <li><span class="fr">Contrôle qualité et notation des appels</span><span class="en">Call quality control and scoring</span></li>
+              <li><span class="fr">Respect des procédures et des objectifs commerciaux</span><span class="en">Compliance with procedures and sales targets</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="row" id="education">
+        <h2><span class="fr">Formation</span><span class="en">Education</span></h2>
+        <div>
+          <div class="job">
+            <h3><span class="fr">Bachelor 3 Administrateur systèmes, réseaux et cybersécurité</span><span class="en">Bachelor 3 in Systems, Networks and Cybersecurity Administration</span></h3>
+            <p class="meta"><span class="fr">IMIE Paris, en cours</span><span class="en">IMIE Paris, ongoing</span></p>
+          </div>
+          <div class="job">
+            <h3><span class="fr">Licence en Sciences Mathématiques et Informatiques (SMI)</span><span class="en">Bachelor’s degree in Mathematics and Computer Science (SMI)</span></h3>
+            <p class="meta"><span class="fr">Faculté des Sciences de Meknès, Université Moulay Ismaïl (Maroc)</span><span class="en">Faculty of Sciences of Meknes, Moulay Ismail University (Morocco)</span></p>
+          </div>
+          <p class="group"><span class="fr">Certifications et formations</span><span class="en">Certifications and training</span></p>
+          <ul class="plain">
+            <li><span class="fr">Introduction à la cybersécurité, Cisco Networking Academy</span><span class="en">Introduction to Cybersecurity, Cisco Networking Academy</span></li>
+            <li><span class="fr">Machine Learning, Coursera</span><span class="en">Machine Learning, Coursera</span></li>
+            <li><span class="fr">Robotique, IVR Club (Faculté des Sciences de Meknès)</span><span class="en">Robotics, IVR Club (Faculty of Sciences of Meknes)</span></li>
+            <li><span class="fr">Anglais, Cambridge Global Executive College (Accra, Ghana)</span><span class="en">English, Cambridge Global Executive College (Accra, Ghana)</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row" id="more">
+        <h2><span class="fr">Informations complémentaires</span><span class="en">Additional information</span></h2>
+        <dl class="info">
+          <dt><span class="fr">Langues</span><span class="en">Languages</span></dt>
+          <dd><span class="fr">Français et bambara (langues maternelles), anglais B2 (certifié)</span><span class="en">French and Bambara (native), English B2 (certified)</span></dd>
+          <dt><span class="fr">Veille</span><span class="en">Technology watch</span></dt>
+          <dd><span class="fr">Zero Trust, IA appliquée à la cybersécurité, adoption d’IPv6</span><span class="en">Zero Trust, AI applied to cybersecurity, IPv6 adoption</span></dd>
+          <dt><span class="fr">Centres d’intérêt</span><span class="en">Interests</span></dt>
+          <dd><span class="fr">Voyage, musculation, programmation, lecture</span><span class="en">Travel, weight training, programming, reading</span></dd>
+        </dl>
+      </section>
+
+      <section class="row" id="contact">
+        <h2>Contact</h2>
+        <div>
+          <p class="fr">Je suis disponible pour échanger au sujet d’une alternance ou d’un stage.</p>
+          <p class="en">I am available to discuss a work-study placement or an internship.</p>
+          <div class="links">
+            <a href="mailto:sk7706688@gmail.com">sk7706688@gmail.com</a>
+            <a href="https://www.linkedin.com/in/samakoun-kamissoko-a25248355" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Samakoun-Dev" target="_blank" rel="noopener">GitHub</a>
+            <a href="cv-samakoun-kamissoko.pdf"><span class="fr">CV (PDF)</span><span class="en">Résumé (PDF)</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Samakoun Kamissoko</footer>
   </div>
 
-  <div class="clock"><i class="fas fa-clock"></i> <span id="clockDisplay">00:00:00</span></div>
-  <div class="view-counter"><i class="fas fa-eye"></i> <span id="viewCounter">0</span> visites</div>
-</header>
-
-<div class="container">
-
-  <!-- ===== À PROPOS ===== -->
-<section class="fade-in" id="about">
-  <h2>
-    <i class="fas fa-user-astronaut"></i>
-    <span class="fr">À propos de moi</span>
-    <span class="en" style="display:none;">About me</span>
-  </h2>
-
-  <p class="fr">
-    Je m’appelle <strong>Samakoun Kamissoko</strong>, diplômé d’une
-    <strong>Licence en Sciences Mathématiques et Informatiques (SMI)</strong>
-    de l’Université Moulay Ismaïl, Faculté des Sciences de Meknès, au Maroc.
-    Je poursuis actuellement mes études en
-    <strong>Bachelor 3 Administrateur systèmes, réseaux et cybersécurité
-    à l’IMIE Paris</strong>.
-  </p>
-
-  <p class="en" style="display:none;">
-    My name is <strong>Samakoun Kamissoko</strong>. I hold a
-    <strong>Bachelor's degree in Mathematical and Computer Sciences (SMI)</strong>
-    from Moulay Ismail University, Faculty of Sciences of Meknes, Morocco.
-    I am currently pursuing a
-    <strong>third-year Bachelor's program in Systems, Networks and Cybersecurity
-    Administration at IMIE Paris</strong>.
-  </p>
-
-  <p class="fr">
-    Mon parcours universitaire et mes expériences pratiques m’ont permis
-    de développer des compétences en programmation, développement web,
-    administration des systèmes et réseaux informatiques. Mon projet de fin
-    d’études portait notamment sur la conception d’un système intelligent
-    de détection d’intrusions réseau utilisant des algorithmes de
-    <strong>Machine Learning</strong>.
-  </p>
-
-  <p class="en" style="display:none;">
-    My academic background and practical experience have helped me develop
-    skills in programming, web development, systems administration and
-    computer networking. My final-year project focused on designing an
-    intelligent network intrusion detection system using
-    <strong>Machine Learning</strong> algorithms.
-  </p>
-
-  <p class="fr">
-    Je m’intéresse particulièrement à la <strong>cybersécurité</strong>,
-    aux <strong>réseaux avancés</strong>, à l’administration des infrastructures
-    informatiques et à l’intelligence artificielle appliquée à la sécurité.
-    Mon objectif est de continuer à approfondir mes compétences et de
-    contribuer à des projets concrets dans ces domaines.
-  </p>
-
-  <p class="en" style="display:none;">
-    I am particularly interested in <strong>cybersecurity</strong>,
-    <strong>advanced networking</strong>, IT infrastructure administration
-    and artificial intelligence applied to security. My goal is to continue
-    developing my skills and contribute to practical projects in these fields.
-  </p>
-</section>
-
-  <!-- ===== VEILLE TECH ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-rss"></i> <span class="fr">Veille technologique</span><span class="en" style="display:none;">Tech Watch</span></h2>
-    <ul>
-      <li><i class="fas fa-shield-alt"></i> <strong>Zero Trust Architecture</strong> – Modèle de sécurité qui ne fait confiance à aucun utilisateur ou appareil par défaut.</li>
-      <li><i class="fas fa-brain"></i> <strong>IA & Cybersécurité</strong> – Utilisation de l’apprentissage automatique pour détecter les intrusions en temps réel.</li>
-      <li><i class="fas fa-globe"></i> <strong>Adoption IPv6</strong> – Transition vers IPv6 pour répondre à la pénurie d’adresses IP.</li>
-    </ul>
-  </section>
-
-  <!-- ===== CENTRES D'INTÉRÊT ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-heart"></i> <span class="fr">Centres d’intérêt</span><span class="en" style="display:none;">Interests</span></h2>
-    <div class="interests-grid">
-      <div><i class="fas fa-plane"></i> Voyage & découverte</div>
-      <div><i class="fas fa-dumbbell"></i> Musculation & bien-être</div>
-      <div><i class="fas fa-code"></i> Programmation & veille tech</div>
-      <div><i class="fas fa-book"></i> Lecture & culture générale</div>
-    </div>
-  </section>
-
-  <!-- ===== COMPÉTENCES ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-microchip"></i> <span class="fr">Compétences techniques</span><span class="en" style="display:none;">Technical Skills</span></h2>
-    <ul>
-      <li><i class="fas fa-network-wired"></i> <strong>Réseaux :</strong> IPv6, Cisco, TCP/IP, sécurité réseau, Packet Tracer</li>
-      <li><i class="fas fa-shield-alt"></i> <strong>Cybersécurité :</strong> IDS, VPN, pare-feux, analyse de vulnérabilités</li>
-      <li><i class="fas fa-code"></i> <strong>Langages :</strong> Python, Java, C, C++, JavaScript, PHP, JEE</li>
-      <li><i class="fas fa-database"></i> <strong>Bases de données :</strong> SQL, MySQL, modélisation</li>
-      <li><i class="fas fa-robot"></i> <strong>Robotique :</strong> Arduino, capteurs, programmation embarquée</li>
-      <li><i class="fas fa-tools"></i> <strong>Outils :</strong> Git, Wireshark, Docker, Linux, VS Code</li>
-    </ul>
-  </section>
-
-  <!-- ===== EXPÉRIENCES ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-briefcase"></i> <span class="fr">Expériences professionnelles</span><span class="en" style="display:none;">Professional Experience</span></h2>
-
-    <div class="experience-block">
-      <h3>Courtier en Assurance</h3>
-      <span class="date">Provelia Assurance – 2026 (présent)</span>
-      <p>Accompagnement personnalisé des clients dans le choix de leurs contrats auto, moto et habitation.</p>
-      <ul>
-        <li><i class="fas fa-check-circle"></i> Analyse des besoins et proposition de solutions adaptées</li>
-        <li><i class="fas fa-check-circle"></i> Gestion des appels entrants/sortants et relation client</li>
-        <li><i class="fas fa-check-circle"></i> Négociation et closing dans un cadre commercial exigeant</li>
-      </ul>
-    </div>
-
-    <div class="experience-block">
-      <h3>Agent Commercial & Contrôle Qualité</h3>
-      <span class="date">AccèsTéléservices – 2025</span>
-      <p>Participation au dispositif de Prime Alimentaire / Protection Juridique. Contrôle qualité des appels.</p>
-      <ul>
-        <li><i class="fas fa-check-circle"></i> Présentation claire et conforme des offres</li>
-        <li><i class="fas fa-check-circle"></i> Contrôle qualité et notation des appels</li>
-        <li><i class="fas fa-check-circle"></i> Respect des procédures et objectifs commerciaux</li>
-      </ul>
-    </div>
-
-    <div class="experience-block">
-      <h3>Technicien Réseau</h3>
-      <span class="date">Pijitel – 2024</span>
-      <p>Installation, maintenance et diagnostic des équipements réseau.</p>
-      <ul>
-        <li><i class="fas fa-check-circle"></i> Installation et configuration des équipements</li>
-        <li><i class="fas fa-check-circle"></i> Diagnostic et résolution d’incidents</li>
-        <li><i class="fas fa-check-circle"></i> Assistance technique aux utilisateurs</li>
-      </ul>
-    </div>
-
-    <div class="experience-block">
-      <h3>Développeur Web</h3>
-      <span class="date">LP DEFI – 2022</span>
-      <p>Création d’une page de vente en ligne et maintenance d’applications web.</p>
-      <ul>
-        <li><i class="fas fa-check-circle"></i> Conception et développement front-end / back-end</li>
-        <li><i class="fas fa-check-circle"></i> Maintenance et optimisation des applications</li>
-        <li><i class="fas fa-check-circle"></i> Collaboration avec l’équipe projet</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== CERTIFICATIONS ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-certificate"></i> <span class="fr">Certifications & Formations</span><span class="en" style="display:none;">Certifications & Trainings</span></h2>
-    <ul>
-      <li><i class="fas fa-check-circle"></i> Anglais – Cambridge Global Executive College (Accra, Ghana)</li>
-      <li><i class="fas fa-check-circle"></i> Introduction à la cybersécurité – Cisco Networking Academy</li>
-      <li><i class="fas fa-check-circle"></i> Machine Learning – Coursera</li>
-      <li><i class="fas fa-check-circle"></i> Robotique – IVR Club (Faculté des Sciences, Meknès)</li>
-    </ul>
-  </section>
-
-  <!-- ===== LANGUES ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-language"></i> <span class="fr">Langues</span><span class="en" style="display:none;">Languages</span></h2>
-    <ul>
-      <li><i class="fas fa-flag"></i> <strong>Français :</strong> Langue maternelle (C2)</li>
-      <li><i class="fas fa-flag"></i> <strong>Anglais :</strong> Niveau B2 (certifié)</li>
-      <li><i class="fas fa-flag"></i> <strong>Bambara :</strong> Langue maternelle</li>
-    </ul>
-  </section>
-
-  <!-- ===== PROJETS ===== -->
-<section class="fade-in" id="projects">
-  <h2>
-    <i class="fas fa-laptop-code"></i>
-    <span class="fr">Projets récents</span>
-    <span class="en" style="display:none;">Featured Projects</span>
-  </h2>
-
-  <div class="project-grid">
-
-    <!-- PROJET 1 : IDS -->
-    <div class="project-card">
-      <i class="fas fa-shield-alt"></i>
-
-      <h3 class="fr">Système intelligent de détection d'intrusions (IDS)</h3>
-      <h3 class="en" style="display:none;">Intelligent Intrusion Detection System (IDS)</h3>
-
-      <p class="fr">
-        Projet de fin d'études consacré à la conception d'un système
-        de détection d'intrusions réseau basé sur le Machine Learning.
-        Entraînement et comparaison des modèles Random Forest, SVM,
-        MLP et KNN à partir du jeu de données NSL-KDD.
-        Développement d'une interface graphique avec Python et Tkinter.
-      </p>
-
-      <p class="en" style="display:none;">
-        Final-year project focused on designing a network intrusion
-        detection system using Machine Learning. Training and comparison
-        of Random Forest, SVM, MLP and KNN models using the NSL-KDD
-        dataset. Development of a graphical interface with Python and Tkinter.
-      </p>
-
-      <div class="project-tags">
-        <span>Python</span>
-        <span>Machine Learning</span>
-        <span>Scikit-learn</span>
-        <span>Cybersecurity</span>
-      </div>
-
-      <span class="project-status fr">Projet réalisé – 2025</span>
-      <span class="project-status en" style="display:none;">Completed – 2025</span>
-    </div>
-
-
-    <!-- PROJET 2 : JAVA MVC -->
-    <div class="project-card">
-      <i class="fas fa-cubes"></i>
-
-      <h3 class="fr">Application de gestion de projets – Java/MVC</h3>
-      <h3 class="en" style="display:none;">Project Management Application – Java/MVC</h3>
-
-      <p class="fr">
-        Développement d'une application Java structurée selon
-        l'architecture Modèle-Vue-Contrôleur (MVC).
-        Mise en pratique de la programmation orientée objet,
-        de la séparation des responsabilités et des principes
-        du génie logiciel.
-      </p>
-
-      <p class="en" style="display:none;">
-        Development of a Java application based on the
-        Model-View-Controller (MVC) architecture.
-        Implementation of object-oriented programming,
-        separation of concerns and software engineering principles.
-      </p>
-
-      <div class="project-tags">
-        <span>Java</span>
-        <span>MVC</span>
-        <span>OOP</span>
-        <span>Software Engineering</span>
-      </div>
-
-      <span class="project-status fr">Projet académique</span>
-      <span class="project-status en" style="display:none;">Academic Project</span>
-    </div>
-
-
-    <!-- PROJET 3 : UML -->
-    <div class="project-card">
-      <i class="fas fa-diagram-project"></i>
-
-      <h3 class="fr">Modélisation et conception UML</h3>
-      <h3 class="en" style="display:none;">UML Modeling and Design</h3>
-
-      <p class="fr">
-        Conception et modélisation de systèmes informatiques
-        à l'aide d'UML. Réalisation de diagrammes pour représenter
-        les fonctionnalités, les interactions et la structure
-        des applications.
-      </p>
-
-      <p class="en" style="display:none;">
-        Design and modeling of information systems using UML.
-        Creation of diagrams to represent application features,
-        interactions and structure.
-      </p>
-
-      <div class="project-tags">
-        <span>UML</span>
-        <span>Software Design</span>
-        <span>OOP</span>
-      </div>
-
-      <span class="project-status fr">Projet académique</span>
-      <span class="project-status en" style="display:none;">Academic Project</span>
-    </div>
-
-
-    <!-- PROJET 4 : IPV6 -->
-    <div class="project-card">
-      <i class="fas fa-network-wired"></i>
-
-      <h3 class="fr">Configuration et routage IPv6</h3>
-      <h3 class="en" style="display:none;">IPv6 Configuration and Routing</h3>
-
-      <p class="fr">
-        Conception et simulation d'une infrastructure réseau
-        IPv6 avec Cisco Packet Tracer. Configuration de
-        l'adressage IP, des équipements réseau et du routage
-        entre différents sous-réseaux.
-      </p>
-
-      <p class="en" style="display:none;">
-        Design and simulation of an IPv6 network infrastructure
-        using Cisco Packet Tracer. Configuration of IP addressing,
-        network devices and routing between different subnets.
-      </p>
-
-      <div class="project-tags">
-        <span>IPv6</span>
-        <span>TCP/IP</span>
-        <span>Cisco Packet Tracer</span>
-        <span>Networking</span>
-      </div>
-
-      <span class="project-status fr">Travaux pratiques</span>
-      <span class="project-status en" style="display:none;">Practical Work</span>
-    </div>
-
-
-    <!-- PROJET 5 : WIRESHARK -->
-    <div class="project-card">
-      <i class="fas fa-wifi"></i>
-
-      <h3 class="fr">Analyse du trafic réseau avec Wireshark</h3>
-      <h3 class="en" style="display:none;">Network Traffic Analysis with Wireshark</h3>
-
-      <p class="fr">
-        Capture et analyse de paquets réseau avec Wireshark.
-        Observation des communications, identification des protocoles
-        et utilisation de filtres pour examiner les échanges réseau.
-      </p>
-
-      <p class="en" style="display:none;">
-        Network packet capture and analysis using Wireshark.
-        Observation of communications, protocol identification
-        and use of filters to inspect network traffic.
-      </p>
-
-      <div class="project-tags">
-        <span>Wireshark</span>
-        <span>TCP/IP</span>
-        <span>Network Analysis</span>
-      </div>
-
-      <span class="project-status fr">Travaux pratiques</span>
-      <span class="project-status en" style="display:none;">Practical Work</span>
-    </div>
-
-
-    <!-- PROJET 6 : DEVELOPPEMENT WEB -->
-    <div class="project-card">
-      <i class="fas fa-code"></i>
-
-      <h3 class="fr">Développement web</h3>
-      <h3 class="en" style="display:none;">Web Development</h3>
-
-      <p class="fr">
-        Réalisation de projets web mettant en pratique
-        la création d'interfaces, la structuration des pages
-        et l'intégration de fonctionnalités côté client
-        et côté serveur.
-      </p>
-
-      <p class="en" style="display:none;">
-        Development of web projects involving interface design,
-        page structure and implementation of client-side
-        and server-side features.
-      </p>
-
-      <div class="project-tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>PHP</span>
-      </div>
-
-      <span class="project-status fr">Projets personnels et académiques</span>
-      <span class="project-status en" style="display:none;">Personal and Academic Projects</span>
-    </div>
-
-  </div>
-</section>
-
-  <!-- ===== CONTACT ===== -->
-  <section class="fade-in">
-    <h2><i class="fas fa-envelope"></i> <span class="fr">Me contacter</span><span class="en" style="display:none;">Contact Me</span></h2>
-    <p><i class="fas fa-envelope"></i> <strong>sk7706688@gmail.com</strong></p>
-    <div class="contact-links">
-      <a href="https://github.com/Samakoun-dev" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/samakoun-kamissoko-a25248355" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      <a href="https://www.instagram.com/skamiss_" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
-      <a href="https://www.snapchat.com/add/skamiss02" target="_blank"><i class="fab fa-snapchat-ghost"></i> Snapchat</a>
-      <a href="#" class="cv-btn"><i class="fas fa-file-pdf"></i> Télécharger mon CV</a>
-    </div>
-  </section>
-
-</div>
-
-<footer>
-  <p>© 2025 <strong>Samakoun Kamissoko</strong> — Portfolio</p>
-</footer>
-
-<!-- ===== SCRIPTS ===== -->
-<script>
-  // ===== 1. HORLOGE =====
-  function updateClock() {
-    const now = new Date();
-    const h = String(now.getHours()).padStart(2,'0');
-    const m = String(now.getMinutes()).padStart(2,'0');
-    const s = String(now.getSeconds()).padStart(2,'0');
-    document.getElementById('clockDisplay').textContent = h+':'+m+':'+s;
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-
-  // ===== 2. COMPTEUR DE VISITES (simulé avec localStorage) =====
-  let views = parseInt(localStorage.getItem('portfolioViews')) || 0;
-  views++;
-  localStorage.setItem('portfolioViews', views);
-  document.getElementById('viewCounter').textContent = views;
-
-  // ===== 3. EFFET TYPING =====
-  const text = "Cybersécurité · Réseaux · IA · Développement";
-  let i = 0;
-  function typeEffect() {
-    if (i < text.length) {
-      document.getElementById("typing").textContent += text.charAt(i);
-      i++;
-      setTimeout(typeEffect, 60);
-    }
-  }
-  window.onload = typeEffect;
-
-  // ===== 4. BILINGUE (FR/EN) =====
-  let lang = 'fr';
-
-  function toggleLang() {
-    if (lang === 'fr') {
-      lang = 'en';
-      document.querySelectorAll('.fr').forEach(el => el.style.display = 'none');
-      document.querySelectorAll('.en').forEach(el => el.style.display = 'block');
-    } else {
-      lang = 'fr';
-      document.querySelectorAll('.fr').forEach(el => el.style.display = 'block');
-      document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
-    }
-  }
-
-  // ===== 5. PARTICLES.JS =====
-  particlesJS('particles-js', {
-    particles: {
-      number: { value: 60, density: { enable: true, value_area: 800 } },
-      color: { value: '#3b82f6' },
-      shape: { type: 'circle' },
-      opacity: { value: 0.3, random: true },
-      size: { value: 3, random: true },
-      line_linked: { enable: true, distance: 120, color: '#3b82f6', opacity: 0.15, width: 1 },
-      move: { enable: true, speed: 2, direction: 'none', random: true, straight: false, out_mode: 'out' }
-    },
-    interactivity: {
-      detect_on: 'canvas',
-      events: {
-        onhover: { enable: true, mode: 'repulse' },
-        onclick: { enable: true, mode: 'push' }
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var langBtn = document.getElementById('lang-toggle');
+      var themeBtn = document.getElementById('theme-toggle');
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function read(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
       }
-    },
-    retina_detect: true
-  });
-  // ===== DARK MODE =====
-  function toggleDarkMode() {
-    document.body.classList.toggle('dark-mode');
-    const icon = document.querySelector('.dark-toggle i');
-    if (document.body.classList.contains('dark-mode')) {
-      icon.className = 'fas fa-sun';
-    } else {
-      icon.className = 'fas fa-moon';
-    }
-  }
-  
-  // Optionnel : sauvegarder la préférence de l'utilisateur
-  if (localStorage.getItem('darkMode') === 'enabled') {
-    document.body.classList.add('dark-mode');
-    document.querySelector('.dark-toggle i').className = 'fas fa-sun';
-  }
-</script>
+      function write(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+      }
 
+      function currentTheme() {
+        var attr = root.getAttribute('data-theme');
+        if (attr) { return attr; }
+        return mq && mq.matches ? 'dark' : 'light';
+      }
+
+      function refreshButtons() {
+        var fr = root.getAttribute('data-lang') === 'fr';
+        var dark = currentTheme() === 'dark';
+        langBtn.textContent = fr ? 'English' : 'Français';
+        langBtn.setAttribute('lang', fr ? 'en' : 'fr');
+        langBtn.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
+        themeBtn.textContent = fr ? (dark ? 'Mode clair' : 'Mode sombre') : (dark ? 'Light mode' : 'Dark mode');
+      }
+
+      function setLang(lang) {
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+        refreshButtons();
+      }
+
+      var savedLang = read('lang');
+      if (savedLang !== 'fr' && savedLang !== 'en') {
+        savedLang = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
+      }
+      var savedTheme = read('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        root.setAttribute('data-theme', savedTheme);
+      }
+      setLang(savedLang);
+
+      langBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-lang') === 'fr' ? 'en' : 'fr';
+        write('lang', next);
+        setLang(next);
+      });
+
+      themeBtn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        write('theme', next);
+        refreshButtons();
+      });
+    })();
+  </script>
 </body>
 </html>
