@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-samakoun-kamissoko",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio professionnel de Samakoun Kamissoko — administration systèmes, réseaux et cybersécurité",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/compiler-binding-wasm32-wasi": "^0.6.0",
+    "@astrojs/compiler-binding-win32-x64-msvc": "^0.6.0",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

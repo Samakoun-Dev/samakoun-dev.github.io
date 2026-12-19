@@ -1,0 +1,20 @@
+# Dépendances et fichiers générés
+node_modules/
+dist/
+.astro/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+
+# Journaux
+npm-debug.log*
+*.log
+
+# Systèmes
+.DS_Store
+Thumbs.db
+
+# Documents personnels : ne jamais les publier dans ce dépôt public
+documents-prives/
+*.original.pdf

@@ -1,0 +1,69 @@
+/*
+  Jetons de design — direction artistique v3
+  Sombre par défaut ; le thème clair s'active avec data-theme="light" sur <html>.
+*/
+:root {
+  /* Couleurs (thème sombre) */
+  --ink: #04060b;
+  --night: #09101e;
+  --panel: #0b1426;
+  --panel-hi: #121d33;
+  --line: rgba(240, 236, 228, 0.09);
+  --line-strong: rgba(240, 236, 228, 0.2);
+  --text: #f0ece4;
+  --muted: #b6bbc6;
+  --dim: #8f96a6;
+  --accent: #5cd3e6;
+  --accent-soft: rgba(92, 211, 230, 0.14);
+  --glow: rgba(92, 211, 230, 0.08);
+  --ring: rgba(240, 236, 228, 0.045);
+  --nav-bg: rgba(4, 6, 11, 0.68);
+  --btn-bg: #f0ece4;
+  --btn-text: #04060b;
+  --name-top: #f6f3ec;
+  --name-bottom: #8f96a6;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 44px 80px -44px rgba(0, 0, 0, 0.9),
+    0 14px 28px -16px rgba(0, 0, 0, 0.55);
+
+  /* Typographies */
+  --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Mise en page */
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --radius-sm: 12px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ink: #f4f1ea;
+  --night: #ece8df;
+  --panel: #ffffff;
+  --panel-hi: #fbfaf6;
+  --line: rgba(10, 17, 32, 0.1);
+  --line-strong: rgba(10, 17, 32, 0.22);
+  --text: #0a1120;
+  --muted: #3b4251;
+  --dim: #535a6a;
+  --accent: #0b6e80;
+  --accent-soft: rgba(11, 110, 128, 0.12);
+  --glow: rgba(11, 110, 128, 0.07);
+  --ring: rgba(10, 17, 32, 0.05);
+  --nav-bg: rgba(244, 241, 234, 0.8);
+  --btn-bg: #0a1120;
+  --btn-text: #f4f1ea;
+  --name-top: #0a1120;
+  --name-bottom: #4a5262;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 34px 64px -40px rgba(10, 17, 32, 0.35),
+    0 10px 20px -14px rgba(10, 17, 32, 0.2);
+
+  color-scheme: light;
+}

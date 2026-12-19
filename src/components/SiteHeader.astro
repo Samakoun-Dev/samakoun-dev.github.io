@@ -1,0 +1,233 @@
+---
+// Barre de navigation fixe, avec bouton de thème et menu mobile.
+const links = [
+  { href: '/#profil', num: '01', label: 'Profil' },
+  { href: '/#parcours', num: '02', label: 'Parcours' },
+  { href: '/#expertise', num: '03', label: 'Expertise' },
+  { href: '/#projets', num: '04', label: 'Projets' },
+  { href: '/#certifications', num: '05', label: 'Certifications' },
+  { href: '/#contact', num: '06', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Navigation principale">
+    <a href="/" class="brand" aria-label="Accueil — Samakoun Kamissoko">
+      <span class="brand__mark" aria-hidden="true">sk</span>
+      <span class="brand__text">
+        <span class="brand__name">Samakoun Kamissoko</span>
+        <span class="brand__role">Systèmes · Réseaux · Cybersécurité</span>
+      </span>
+    </a>
+
+    <ul class="nav__links" id="menu-principal">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>
+              <span class="nav__num">{l.num} </span>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="nav__actions">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+      <a href="/cv-samakoun-kamissoko.pdf" class="cv-btn">CV <span aria-hidden="true">↓</span></a>
+      <button type="button" class="icon-btn burger" aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M4 8h16M4 16h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Bouton de thème : bascule et mémorise le choix
+  const root = document.documentElement;
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const label = () =>
+    root.getAttribute('data-theme') === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair';
+  if (themeBtn) {
+    themeBtn.setAttribute('aria-label', label());
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      themeBtn.setAttribute('aria-label', label());
+    });
+  }
+
+  // Menu mobile
+  const burger = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('menu-principal');
+  if (burger && menu) {
+    burger.addEventListener('click', () => {
+      const open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      burger.setAttribute('aria-label', open ? 'Ouvrir le menu' : 'Fermer le menu');
+      menu.classList.toggle('is-open', !open);
+    });
+    menu.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Ouvrir le menu');
+        menu.classList.remove('is-open');
+      })
+    );
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand__mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 20px;
+  }
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .brand__name {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .brand__role {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .nav__links {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav__links a {
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav__links a:hover {
+    color: var(--accent);
+  }
+  .nav__num {
+    color: var(--dim);
+  }
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cv-btn {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .burger {
+    display: none;
+  }
+
+  @media (max-width: 1080px) {
+    .burger {
+      display: flex;
+    }
+    .brand__role {
+      display: none;
+    }
+    .nav__links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px var(--gutter) 20px;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav__links.is-open {
+      display: flex;
+    }
+    .nav__links a {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 520px) {
+    .brand__name {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
+    .cv-btn {
+      display: none;
+    }
+  }
+</style>
