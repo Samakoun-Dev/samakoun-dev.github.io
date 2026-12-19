@@ -18,8 +18,14 @@ const etapes = [
   { num: '05', nom: 'Sortie', detail: 'Rapport HTML' },
 ];
 
-// Résultats réels : à renseigner quand vous les aurez transmis (ex. { modele: 'Random Forest', valeur: '…', mesure: 'Précision' })
-const resultats: { modele: string; valeur: string; mesure: string }[] = [];
+// Résultats réels issus du rapport de PFE (soutenu le 23/06/2025) :
+// accuracy mesurée sur un échantillon de 1 500 connexions du jeu de test NSL-KDD.
+const resultats: { modele: string; valeur: string; mesure: string }[] = [
+  { modele: 'Random Forest', valeur: '100 %', mesure: '0 faux positif · 0 faux négatif' },
+  { modele: 'KNN', valeur: '99,93 %', mesure: '0 faux positif · 1 faux négatif' },
+  { modele: 'MLP', valeur: '99,67 %', mesure: '1 faux positif · 4 faux négatifs' },
+  { modele: 'SVM', valeur: '98,93 %', mesure: '7 faux positifs · 9 faux négatifs' },
+];
 const dev = import.meta.env.DEV;
 ---
 
@@ -94,6 +100,8 @@ const dev = import.meta.env.DEV;
 
           {
             (resultats.length > 0 || dev) && (
+              <div class="resultats__bloc">
+              <div class="mono-label">Accuracy — échantillon de 1 500 connexions du jeu de test</div>
               <div class="resultats">
                 {resultats.length > 0
                   ? resultats.map((r) => (
@@ -110,6 +118,7 @@ const dev = import.meta.env.DEV;
                         <div class="resultat__mesure">[ Développement — résultat réel à fournir ]</div>
                       </div>
                     ))}
+              </div>
               </div>
             )
           }
@@ -311,13 +320,19 @@ const dev = import.meta.env.DEV;
     background: var(--accent);
   }
 
+  .resultats__bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
   .resultats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    border-top: 1px solid var(--line);
   }
   .resultat {
-    padding: 24px 20px 0 0;
+    padding: 14px 20px 0 0;
   }
   .resultat__valeur {
     font-size: 42px;

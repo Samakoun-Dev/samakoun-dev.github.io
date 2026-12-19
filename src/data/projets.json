@@ -2,14 +2,20 @@
   {
     "id": "ids-machine-learning",
     "titre": "Détection d'intrusions réseau par machine learning",
-    "cadre": "Projet de fin d'études — Licence SMI",
+    "cadre": "Projet de fin d'études en binôme — Licence SMI",
     "debut": "2025-04",
-    "fin": "2025-07",
-    "resume": "Comparaison de quatre modèles (Random Forest, KNN, SVM, MLP) entraînés sur le jeu de données NSL-KDD, et interface Tkinter pour analyser un fichier de connexions et produire un rapport HTML.",
-    "technologies": ["Python", "scikit-learn", "pandas", "Tkinter"],
+    "fin": "2025-06",
+    "resume": "Système de détection d'intrusions entraîné sur le jeu de données NSL-KDD : comparaison de quatre modèles (Random Forest, KNN, SVM, MLP) et interface Tkinter qui analyse un fichier de connexions, signale chaque attaque avec sa catégorie (DoS, Probe…) et produit un rapport HTML.",
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "TensorFlow",
+      "Tkinter"
+    ],
     "vedette": true,
     "ordre": 1,
-    "statut": "confirme",
+    "statut": "document",
     "affichage": "oui"
   },
   {
@@ -18,7 +24,15 @@
     "cadre": "Projet académique — épreuve EC01, certification ASRC-27 (Bloc 1)",
     "fin": "2026-12",
     "resume": "Modernisation d'une infrastructure : cluster Proxmox VE en haute disponibilité avec Ceph, 19 VLAN filtrés par des pare-feu Stormshield, Wazuh, FreeIPA, PostgreSQL/Patroni, Zabbix, GLPI, Ansible et site de secours.",
-    "technologies": ["Proxmox VE", "Ceph", "Stormshield", "Wazuh", "FreeIPA", "Zabbix", "Ansible"],
+    "technologies": [
+      "Proxmox VE",
+      "Ceph",
+      "Stormshield",
+      "Wazuh",
+      "FreeIPA",
+      "Zabbix",
+      "Ansible"
+    ],
     "ordre": 2,
     "statut": "document",
     "affichage": "a-decider"
@@ -28,7 +42,11 @@
     "titre": "Configuration et routage IPv6",
     "cadre": "Travaux pratiques",
     "resume": "Infrastructure IPv6 simulée sous Cisco Packet Tracer : adressage, configuration des équipements et routage entre sous-réseaux.",
-    "technologies": ["IPv6", "TCP/IP", "Cisco Packet Tracer"],
+    "technologies": [
+      "IPv6",
+      "TCP/IP",
+      "Cisco Packet Tracer"
+    ],
     "ordre": 3,
     "statut": "confirme",
     "affichage": "oui"
@@ -38,7 +56,10 @@
     "titre": "Analyse du trafic réseau",
     "cadre": "Travaux pratiques",
     "resume": "Capture et analyse de paquets : observation des échanges, identification des protocoles et utilisation de filtres.",
-    "technologies": ["Wireshark", "TCP/IP"],
+    "technologies": [
+      "Wireshark",
+      "TCP/IP"
+    ],
     "ordre": 4,
     "statut": "confirme",
     "affichage": "oui"
@@ -48,7 +69,10 @@
     "titre": "Gestion de projets en Java",
     "cadre": "Projet académique",
     "resume": "Application structurée selon l'architecture Modèle-Vue-Contrôleur : programmation orientée objet et séparation des responsabilités.",
-    "technologies": ["Java", "MVC"],
+    "technologies": [
+      "Java",
+      "MVC"
+    ],
     "ordre": 5,
     "statut": "confirme",
     "affichage": "oui"
@@ -58,7 +82,9 @@
     "titre": "Modélisation et conception UML",
     "cadre": "Projet académique",
     "resume": "Diagrammes UML représentant les fonctionnalités, les interactions et la structure d'applications.",
-    "technologies": ["UML"],
+    "technologies": [
+      "UML"
+    ],
     "ordre": 6,
     "statut": "confirme",
     "affichage": "oui"
@@ -68,7 +94,14 @@
     "titre": "Développement web",
     "cadre": "Projets personnels et académiques",
     "resume": "Création d'interfaces et intégration de fonctionnalités côté client et côté serveur.",
-    "technologies": ["HTML", "CSS", "JavaScript", "PHP", "React", "Laravel"],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "React",
+      "Laravel"
+    ],
     "ordre": 7,
     "statut": "confirme",
     "affichage": "oui"

@@ -46,8 +46,18 @@ const facts = [
         </svg>
         <div class="portrait__frame">
           <div class="portrait__inner">
-            <!-- Emplacement réservé : la vraie photo sera ajoutée ici -->
-            <div class="portrait__placeholder anim-unveil">Photo professionnelle à venir</div>
+            <picture>
+              <source srcset="/images/portrait-samakoun-kamissoko.webp" type="image/webp" />
+              <img
+                class="portrait__img anim-unveil"
+                src="/images/portrait-samakoun-kamissoko.jpg"
+                alt="Portrait de Samakoun Kamissoko"
+                width="480"
+                height="600"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
             <div class="portrait__shade" aria-hidden="true"></div>
             <div class="portrait__caption" aria-hidden="true"><span>Fig. 01</span><span>S. Kamissoko</span></div>
           </div>
@@ -222,26 +232,25 @@ const facts = [
     overflow: hidden;
     border-radius: 230px 230px 20px 20px;
   }
-  .portrait__placeholder {
+  .portrait__img {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(120% 80% at 50% 0%, var(--panel-hi), var(--night));
-    color: var(--dim);
-    font-size: 13px;
+    object-fit: cover;
+    background: #ffffff;
   }
   .portrait__shade {
     position: absolute;
     inset: auto 0 0 0;
-    height: 40%;
-    background: linear-gradient(180deg, transparent, rgba(4, 6, 11, 0.82));
+    height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(4, 6, 11, 0.7));
   }
   .portrait__caption {
     position: absolute;
     left: 26px;
     right: 26px;
-    bottom: 50px;
+    bottom: 46px;
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
