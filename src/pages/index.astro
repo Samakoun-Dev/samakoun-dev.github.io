@@ -1,15 +1,16 @@
 ---
-// Page d'accueil — étape 3 : en-tête uniquement.
-// Les sections Profil, Parcours, Expertise, Projets, Certifications et Contact
-// seront ajoutées une par une aux étapes suivantes.
+// Page d'accueil. Les sections sont ajoutées une par une :
+// Hero ✓ · Profil ✓ · Parcours · Expertise · Projets · Certifications · Contact
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import Profil from '../components/Profil.astro';
 ---
 
 <BaseLayout>
   <Hero />
-  <section class="container chantier" id="profil">
-    <p class="mono-label">Prochaines sections en cours d'intégration</p>
+  <Profil />
+  <section class="container chantier" id="parcours">
+    <p class="mono-label">Sections suivantes en cours d'intégration</p>
   </section>
 </BaseLayout>
 

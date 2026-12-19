@@ -1,0 +1,276 @@
+---
+// Section (01) — « Qui est Samakoun Kamissoko ? »
+// Le récit suit le registre de contenu ; aucune mention de statut n'est affichée.
+import SectionHeader from './SectionHeader.astro';
+import VideoPresentation from './VideoPresentation.astro';
+
+const chapitres = [
+  {
+    num: 'I.',
+    periode: '→ 2025',
+    titre: 'Les fondations',
+    etiquette: 'Formation',
+    texte:
+      "Licence d'Études Fondamentales en Sciences Mathématiques et Informatique à la Faculté des Sciences de Meknès, Université Moulay Ismaïl (Maroc), obtenue en 2025.",
+  },
+  {
+    num: 'II.',
+    periode: '2022 · 2024',
+    titre: 'Le terrain',
+    etiquette: 'Stages',
+    texte:
+      "Développeur web en stage chez LP DÉFI à Bamako, puis technicien informatique et réseau en stage chez Pijitel Call Center à Meknès : installation, maintenance et diagnostic d'équipements, assistance aux utilisateurs.",
+  },
+  {
+    num: 'III.',
+    periode: '2025',
+    titre: 'La spécialisation',
+    etiquette: 'Projet académique',
+    texte:
+      "Projet de fin d'études : un système de détection d'intrusions réseau fondé sur le machine learning, entraîné sur le jeu de données NSL-KDD.",
+  },
+  {
+    num: 'IV.',
+    periode: "Aujourd'hui",
+    titre: "L'administration et la sécurité",
+    etiquette: 'En cours',
+    actuel: true,
+    texte:
+      "Bachelor 3 Administrateur Systèmes, Réseaux et Cybersécurité à l'IMIE Paris, avec pour objectif l'administration d'infrastructures et la sécurité des réseaux.",
+  },
+];
+---
+
+<section id="profil" class="profil" aria-labelledby="profil-titre">
+  <div class="profil__bignum" aria-hidden="true">01</div>
+  <div class="container profil__inner">
+    <SectionHeader index="01" label="Profil" />
+
+    <div class="profil__intro">
+      <div class="profil__heading">
+        <h2 id="profil-titre">Qui est Samakoun Kamissoko&#160;?</h2>
+        <p class="mono-label">Un parcours en quatre temps</p>
+      </div>
+      <p class="profil__lead serif">
+        De la Faculté des Sciences de Meknès à l'IMIE Paris&#160;: un parcours construit entre mathématiques,
+        informatique et <em>sécurité des réseaux.</em>
+      </p>
+    </div>
+
+    <ol class="chapitres">
+      {
+        chapitres.map((c) => (
+          <li class:list={['chapitre', { 'chapitre--actuel': c.actuel }]}>
+            <span class="chapitre__point" aria-hidden="true" />
+            <article class="chapitre__carte">
+              <div class="chapitre__repere">
+                <span class="chapitre__num serif">{c.num}</span>
+                <span class="chapitre__periode">{c.periode}</span>
+              </div>
+              <div class="chapitre__corps">
+                <div class="chapitre__titre">
+                  <h3>{c.titre}</h3>
+                  <span class="chapitre__etiquette">{c.etiquette}</span>
+                </div>
+                <p>{c.texte}</p>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    {import.meta.env.DEV && <p class="todo">[ Développement — récit détaillé à rédiger et valider ensemble ]</p>}
+
+    <div class="profil__video">
+      <VideoPresentation />
+    </div>
+  </div>
+</section>
+
+<style>
+  .profil {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--night), var(--ink) 35%);
+  }
+  .profil__bignum {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    font-family: var(--font-serif);
+    font-size: 360px;
+    line-height: 1;
+    color: var(--ring);
+    pointer-events: none;
+  }
+  .profil__inner {
+    position: relative;
+    padding-block: clamp(88px, 10vw, 150px) 40px;
+  }
+  .profil__intro {
+    margin-top: 52px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 72px;
+  }
+  .profil__heading {
+    flex: 0 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(36px, 3.4vw, 46px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .profil__heading .mono-label {
+    margin: 0;
+  }
+  .profil__lead {
+    flex: 1 1 560px;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+  }
+  .profil__lead em {
+    color: var(--accent);
+  }
+
+  .chapitres {
+    list-style: none;
+    margin: 72px 0 0 auto;
+    padding: 0;
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .chapitre {
+    position: relative;
+    padding-left: 44px;
+    border-left: 1px solid var(--line-strong);
+  }
+  .chapitre:last-child {
+    border-left-color: transparent;
+  }
+  .chapitre__point {
+    position: absolute;
+    left: -5px;
+    top: 34px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--ink);
+  }
+  .chapitre--actuel .chapitre__point {
+    border: 0;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+  .chapitre__carte {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    padding: 30px 32px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--shadow);
+    transition: transform 0.6s var(--ease-out), border-color 0.4s;
+  }
+  .chapitre__carte:hover {
+    transform: translateY(-4px);
+    border-color: rgba(92, 211, 230, 0.4);
+  }
+  .chapitre--actuel .chapitre__carte {
+    border-color: var(--line-strong);
+  }
+  .chapitre__repere {
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chapitre__num {
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  .chapitre--actuel .chapitre__num {
+    color: var(--accent);
+  }
+  .chapitre__periode {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .chapitre__corps {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chapitre__titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .chapitre__etiquette {
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .chapitre--actuel .chapitre__etiquette {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .chapitre__corps p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .todo {
+    max-width: 920px;
+    margin: 20px 0 0 auto;
+    padding-left: 44px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .profil__video {
+    margin-top: 96px;
+  }
+
+  @media (max-width: 820px) {
+    .profil__bignum {
+      display: none;
+    }
+    .chapitre {
+      padding-left: 24px;
+    }
+    .chapitre__carte {
+      padding: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "licence-smi",
+    "titre": "Licence d'Études Fondamentales — Sciences Mathématiques et Informatique",
+    "type": "diplome",
+    "organisme": "Université Moulay Ismaïl — Faculté des Sciences de Meknès",
+    "date": "2025",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "cisco-ethical-hacker",
+    "titre": "Ethical Hacker",
+    "type": "certification",
+    "organisme": "Cisco Networking Academy",
+    "date": "2025-11-22",
+    "description": "Méthodologie de test d'intrusion, collecte d'informations, analyse de vulnérabilités et rédaction de rapport.",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "cisco-intro-cybersecurite",
+    "titre": "Introduction à la cybersécurité",
+    "type": "certification",
+    "organisme": "Cisco Networking Academy",
+    "date": "2025-11-16",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "cisco-data-science",
+    "titre": "Data Science Essentials with Python",
+    "type": "certification",
+    "organisme": "Cisco Networking Academy",
+    "date": "2025-11-29",
+    "description": "Manipulation de données avec pandas, nettoyage, visualisation avec Matplotlib et régression linéaire.",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "cisco-cpp-essentials-1",
+    "titre": "C++ Essentials 1",
+    "type": "certification",
+    "organisme": "Cisco Networking Academy · OpenEDG C++ Institute",
+    "date": "2025-12-25",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "cisco-english-for-it-1",
+    "titre": "English for IT 1",
+    "type": "certification",
+    "organisme": "Cisco Networking Academy",
+    "date": "2025-11-26",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "anglais-intermediate",
+    "titre": "Intermediate in English Language — High Pass",
+    "type": "certification",
+    "organisme": "Global Executive College, Accra (Ghana)",
+    "date": "2021-09-10",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "coursera-machine-learning",
+    "titre": "Machine Learning",
+    "type": "formation",
+    "organisme": "Coursera",
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "hubspot-reseaux-sociaux",
+    "titre": "Certifié au Marketing des Réseaux Sociaux",
+    "type": "certification",
+    "organisme": "HubSpot Academy",
+    "date": "2025-12-20",
+    "statut": "document",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "april-rgpd",
+    "titre": "RGPD Mission Possible",
+    "type": "formation",
+    "organisme": "Université APRIL",
+    "date": "2026-05",
+    "statut": "document",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "april-dora",
+    "titre": "DORA – Digital Operational Resilience Act",
+    "type": "formation",
+    "organisme": "Université APRIL",
+    "date": "2026-05",
+    "statut": "document",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "robotique-ivr",
+    "titre": "Robotique",
+    "type": "formation",
+    "organisme": "IVR Club, Faculté des Sciences de Meknès",
+    "statut": "a-preciser",
+    "affichage": "a-decider"
+  }
+]

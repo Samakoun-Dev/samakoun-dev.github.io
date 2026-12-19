@@ -1,0 +1,55 @@
+[
+  {
+    "id": "reseaux",
+    "domaine": "Réseaux",
+    "pratique": ["TCP/IP", "IPv4", "IPv6", "Cisco Packet Tracer", "Wireshark", "Maintenance d'équipements", "Diagnostic d'incidents"],
+    "ordre": 1,
+    "affichage": "oui"
+  },
+  {
+    "id": "securite",
+    "domaine": "Sécurité",
+    "pratique": ["Détection d'intrusions (IDS)", "Analyse du trafic réseau"],
+    "acquisition": ["Ethical hacking", "Pare-feux", "VPN"],
+    "ordre": 2,
+    "affichage": "oui"
+  },
+  {
+    "id": "systemes",
+    "domaine": "Systèmes",
+    "pratique": ["Windows", "Linux"],
+    "acquisition": ["Virtualisation", "Bash", "Docker"],
+    "ordre": 3,
+    "affichage": "oui"
+  },
+  {
+    "id": "programmation",
+    "domaine": "Programmation",
+    "pratique": ["Python", "Java (MVC)", "C", "SQL", "UML"],
+    "acquisition": ["C++"],
+    "ordre": 4,
+    "affichage": "oui"
+  },
+  {
+    "id": "data-ia",
+    "domaine": "Data & IA",
+    "pratique": ["scikit-learn", "pandas", "Matplotlib", "Seaborn"],
+    "ordre": 5,
+    "affichage": "oui"
+  },
+  {
+    "id": "web",
+    "domaine": "Web & technologies pratiquées",
+    "pratique": ["HTML", "CSS", "JavaScript", "PHP", "React", "Laravel", "JEE"],
+    "note": "React, Laravel et JEE : projets personnels et académiques",
+    "ordre": 6,
+    "affichage": "oui"
+  },
+  {
+    "id": "outils",
+    "domaine": "Outils",
+    "pratique": ["Git", "GitHub", "VS Code", "Eclipse", "PyCharm", "Suite Microsoft Office", "CRM"],
+    "ordre": 7,
+    "affichage": "oui"
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "pijitel",
+    "poste": "Technicien informatique et réseau",
+    "type": "stage",
+    "categorie": "informatique",
+    "organisme": "Pijitel Call Center",
+    "lieu": "Meknès (Maroc)",
+    "debut": "2024-05",
+    "fin": "2024-10",
+    "missions": [
+      "Installation et configuration des équipements informatiques et réseau",
+      "Maintenance préventive et corrective",
+      "Diagnostic et résolution des incidents techniques",
+      "Vérification du fonctionnement des équipements réseau",
+      "Assistance technique aux utilisateurs",
+      "Suivi et résolution des problèmes informatiques"
+    ],
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "lp-defi",
+    "poste": "Développeur web",
+    "type": "stage",
+    "categorie": "informatique",
+    "organisme": "LP DÉFI",
+    "lieu": "Bamako (Mali)",
+    "debut": "2022-07",
+    "fin": "2022-10",
+    "missions": [
+      "Création d'une page de vente en ligne",
+      "Développement et maintenance d'applications web"
+    ],
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "provelia",
+    "poste": "Conseiller commercial & gestionnaire — assurance auto, moto et habitation",
+    "type": "emploi",
+    "categorie": "autres",
+    "organisme": "Provelia",
+    "lieu": "Kénitra (Maroc)",
+    "debut": "2026-01",
+    "fin": "2026-08",
+    "missions": [
+      "Gestion des contrats, analyse des besoins et des risques",
+      "Vérification des dossiers avant souscription",
+      "Suivi dans un CRM et les extranets des compagnies d'assurance",
+      "Respect des procédures et des exigences de qualité"
+    ],
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "accesteleservices",
+    "poste": "Téléconseiller & contrôle qualité",
+    "type": "emploi",
+    "categorie": "autres",
+    "organisme": "AccèsTéléservices (projet Karsyl)",
+    "lieu": "Rabat (Maroc)",
+    "debut": "2025-07",
+    "fin": "2025-10",
+    "missions": [
+      "Appels sortants et présentation des offres",
+      "Vérification des informations clients et transmission des dossiers",
+      "Évaluation des appels selon les critères qualité"
+    ],
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "ipsos-bva",
+    "poste": "Agent de comptage des voyageurs — mission ponctuelle",
+    "type": "mission",
+    "categorie": "complementaire",
+    "organisme": "Ipsos BVA",
+    "lieu": "Roissy-en-Brie",
+    "debut": "2026-11-17",
+    "fin": "2026-11-17",
+    "missions": [
+      "Comptage des montées et descentes en gare",
+      "Application rigoureuse des consignes de comptage"
+    ],
+    "statut": "confirme",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "bilad-chame",
+    "poste": "Employé polyvalent en restauration",
+    "type": "emploi",
+    "categorie": "complementaire",
+    "organisme": "Restaurant Bilad Chame",
+    "lieu": "Kénitra (Maroc)",
+    "debut": "2025-09",
+    "fin": "2025-12",
+    "missions": ["Accueil des clients, prise de commandes, service en salle, encaissement"],
+    "statut": "confirme",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "mcdonalds",
+    "poste": "Équipier polyvalent",
+    "type": "emploi",
+    "categorie": "complementaire",
+    "organisme": "McDonald's",
+    "lieu": "Meknès (Maroc)",
+    "debut": "2023-08",
+    "fin": "2024-01",
+    "missions": ["Accueil au comptoir, préparation des commandes, respect des standards d'hygiène"],
+    "statut": "confirme",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "bim",
+    "poste": "Préparateur de commandes / employé en rayon",
+    "type": "emploi",
+    "categorie": "complementaire",
+    "organisme": "BIM",
+    "lieu": "Meknès (Maroc)",
+    "debut": "2021-11",
+    "fin": "2022-02",
+    "missions": ["Réception et mise en rayon, préparation des commandes, suivi des stocks"],
+    "statut": "confirme",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "tuteur-francais",
+    "poste": "Tuteur de français",
+    "type": "independant",
+    "categorie": "complementaire",
+    "organisme": "Indépendant",
+    "lieu": "Meknès (Maroc)",
+    "debut": "2021-12",
+    "fin": "2022-04",
+    "missions": ["Encadrement d'un groupe pour l'apprentissage du français"],
+    "statut": "confirme",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "banco-m",
+    "poste": "Secrétaire",
+    "type": "emploi",
+    "categorie": "complementaire",
+    "organisme": "Banco M",
+    "lieu": "Bamako (Mali)",
+    "debut": "2020-05",
+    "fin": "2020-08",
+    "missions": ["Accueil physique, prise de rendez-vous, saisie et mise en forme de rapports"],
+    "statut": "confirme",
+    "affichage": "a-decider"
+  }
+]

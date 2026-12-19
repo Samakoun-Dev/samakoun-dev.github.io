@@ -1,0 +1,31 @@
+[
+  {
+    "id": "imie-bachelor-3",
+    "intitule": "Bachelor 3 Administrateur Systèmes, Réseaux et Cybersécurité",
+    "etablissement": "IMIE Paris",
+    "lieu": "Paris",
+    "debut": "2026",
+    "enCours": true,
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "licence-smi",
+    "intitule": "Licence d'Études Fondamentales — Sciences Mathématiques et Informatique",
+    "etablissement": "Faculté des Sciences de Meknès — Université Moulay Ismaïl",
+    "lieu": "Meknès (Maroc)",
+    "fin": "2025",
+    "detail": "Diplôme obtenu en 2025",
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "baccalaureat",
+    "intitule": "Baccalauréat — Sciences Exactes",
+    "etablissement": "DEFI",
+    "lieu": "Bamako (Mali)",
+    "fin": "2020",
+    "statut": "confirme",
+    "affichage": "a-decider"
+  }
+]

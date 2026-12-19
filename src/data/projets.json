@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ids-machine-learning",
+    "titre": "Détection d'intrusions réseau par machine learning",
+    "cadre": "Projet de fin d'études — Licence SMI",
+    "debut": "2025-04",
+    "fin": "2025-07",
+    "resume": "Comparaison de quatre modèles (Random Forest, KNN, SVM, MLP) entraînés sur le jeu de données NSL-KDD, et interface Tkinter pour analyser un fichier de connexions et produire un rapport HTML.",
+    "technologies": ["Python", "scikit-learn", "pandas", "Tkinter"],
+    "vedette": true,
+    "ordre": 1,
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "scylla-dat",
+    "titre": "Projet Scylla — Dossier d'architecture technique",
+    "cadre": "Projet académique — épreuve EC01, certification ASRC-27 (Bloc 1)",
+    "fin": "2026-12",
+    "resume": "Modernisation d'une infrastructure : cluster Proxmox VE en haute disponibilité avec Ceph, 19 VLAN filtrés par des pare-feu Stormshield, Wazuh, FreeIPA, PostgreSQL/Patroni, Zabbix, GLPI, Ansible et site de secours.",
+    "technologies": ["Proxmox VE", "Ceph", "Stormshield", "Wazuh", "FreeIPA", "Zabbix", "Ansible"],
+    "ordre": 2,
+    "statut": "document",
+    "affichage": "a-decider"
+  },
+  {
+    "id": "routage-ipv6",
+    "titre": "Configuration et routage IPv6",
+    "cadre": "Travaux pratiques",
+    "resume": "Infrastructure IPv6 simulée sous Cisco Packet Tracer : adressage, configuration des équipements et routage entre sous-réseaux.",
+    "technologies": ["IPv6", "TCP/IP", "Cisco Packet Tracer"],
+    "ordre": 3,
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "analyse-wireshark",
+    "titre": "Analyse du trafic réseau",
+    "cadre": "Travaux pratiques",
+    "resume": "Capture et analyse de paquets : observation des échanges, identification des protocoles et utilisation de filtres.",
+    "technologies": ["Wireshark", "TCP/IP"],
+    "ordre": 4,
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "gestion-projets-java",
+    "titre": "Gestion de projets en Java",
+    "cadre": "Projet académique",
+    "resume": "Application structurée selon l'architecture Modèle-Vue-Contrôleur : programmation orientée objet et séparation des responsabilités.",
+    "technologies": ["Java", "MVC"],
+    "ordre": 5,
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "modelisation-uml",
+    "titre": "Modélisation et conception UML",
+    "cadre": "Projet académique",
+    "resume": "Diagrammes UML représentant les fonctionnalités, les interactions et la structure d'applications.",
+    "technologies": ["UML"],
+    "ordre": 6,
+    "statut": "confirme",
+    "affichage": "oui"
+  },
+  {
+    "id": "developpement-web",
+    "titre": "Développement web",
+    "cadre": "Projets personnels et académiques",
+    "resume": "Création d'interfaces et intégration de fonctionnalités côté client et côté serveur.",
+    "technologies": ["HTML", "CSS", "JavaScript", "PHP", "React", "Laravel"],
+    "ordre": 7,
+    "statut": "confirme",
+    "affichage": "oui"
+  }
+]
