@@ -39,13 +39,10 @@ const veille = ['Zero Trust', 'IA appliquée à la cybersécurité', "Adoption d
         <div>
           <div class="mono-label">Objectif professionnel</div>
           <p class="contact__objectif serif">
-            Poursuivre dans l'administration d'infrastructures et la sécurité des réseaux.
+            Je recherche une alternance en administration systèmes et réseaux, en support technique ou en
+            cybersécurité, dans le cadre de mon Bachelor 3 à l'IMIE Paris.
           </p>
-          {
-            import.meta.env.DEV && (
-              <p class="todo">[ Développement — objectifs à court et moyen terme à formuler ]</p>
-            )
-          }
+          <p class="contact__dispo"><span class="contact__point" aria-hidden="true"></span>Disponible immédiatement</p>
         </div>
         <div>
           <div class="mono-label">Veille technologique</div>
@@ -139,6 +136,24 @@ const veille = ['Zero Trust', 'IA appliquée à la cybersécurité', "Adoption d
     margin: 10px 0 0;
     font-size: 24px;
     line-height: 1.2;
+  }
+  .contact__dispo {
+    margin: 12px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .contact__point {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
   .todo {
     margin: 8px 0 0;

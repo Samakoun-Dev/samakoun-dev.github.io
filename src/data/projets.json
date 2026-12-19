@@ -16,7 +16,8 @@
     "vedette": true,
     "ordre": 1,
     "statut": "document",
-    "affichage": "oui"
+    "affichage": "oui",
+    "lien": "https://github.com/Samakoun-Dev/ids-nsl-kdd"
   },
   {
     "id": "scylla-dat",

@@ -66,6 +66,7 @@ const projets = defineCollection({
     fin: date.optional(),
     resume: z.string(),
     technologies: z.array(z.string()).default([]),
+    lien: z.string().url().optional(),
     vedette: z.boolean().default(false),
     ordre: z.number(),
     statut,
