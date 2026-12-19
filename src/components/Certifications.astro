@@ -1,0 +1,335 @@
+---
+// Section (05) — Diplômes & certifications : galerie filtrable.
+// Les données viennent de src/data/certifications.json.
+// Aucun document original n'est publié : les cartes affichent un aperçu illustratif.
+import { getCollection } from 'astro:content';
+import SectionHeader from './SectionHeader.astro';
+import { publics, formaterDate } from '../lib/contenu';
+
+const ordreType = { diplome: 0, certification: 1, formation: 2 } as const;
+const items = publics(await getCollection('certifications')).sort(
+  (a, b) =>
+    ordreType[a.data.type] - ordreType[b.data.type] || (b.data.date ?? '').localeCompare(a.data.date ?? '')
+);
+
+const libelles = { diplome: 'Diplôme', certification: 'Certification', formation: 'Formation' } as const;
+const filtres = [
+  { cle: 'tout', libelle: 'Tout' },
+  { cle: 'diplome', libelle: 'Diplômes' },
+  { cle: 'certification', libelle: 'Certifications' },
+  { cle: 'formation', libelle: 'Formations' },
+].filter((f) => f.cle === 'tout' || items.some((i) => i.data.type === f.cle));
+---
+
+<section id="certifications" class="certifs" aria-labelledby="certifs-titre">
+  <div class="certifs__bignum" aria-hidden="true">05</div>
+  <div class="container certifs__inner">
+    <SectionHeader index="05" label="Certifications" />
+
+    <div class="certifs__entete">
+      <h2 id="certifs-titre" class="titre-section">
+        Diplômes <span class="serif">&amp; certifications</span>
+      </h2>
+      <p class="certifs__note">Les documents originaux sont conservés hors ligne et transmis sur demande.</p>
+    </div>
+
+    <div class="filtres" role="group" aria-label="Filtrer par type" data-filtres>
+      {
+        filtres.map((f, i) => (
+          <button type="button" data-filtre={f.cle} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.libelle}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="galerie">
+      {
+        items.map((c) => (
+          <li class="carte" data-type={c.data.type}>
+            <div class="apercu" aria-hidden="true">
+              <div class="feuille feuille--fond" />
+              <div class="feuille">
+                <span class="feuille__sceau" />
+                <span class="feuille__trait feuille__trait--titre" />
+                <span class="feuille__trait" />
+                <span class="feuille__trait feuille__trait--long" />
+                <span class="feuille__trait feuille__trait--court" />
+                <span class="feuille__filigrane">APERÇU PROTÉGÉ</span>
+              </div>
+              <span class="apercu__type">{libelles[c.data.type]}</span>
+              <span class="apercu__badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                Original sur demande
+              </span>
+            </div>
+            <div class="carte__corps">
+              <div class="carte__organisme">{c.data.organisme}</div>
+              <h3>{c.data.titre}</h3>
+              {c.data.description && <p>{c.data.description}</p>}
+              <div class="carte__pied">
+                <span class="carte__date">{c.data.date ? formaterDate(c.data.date) : libelles[c.data.type]}</span>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filtres]').forEach((groupe) => {
+    const section = groupe.closest('section');
+    const boutons = groupe.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+    boutons.forEach((bouton) =>
+      bouton.addEventListener('click', () => {
+        const filtre = bouton.dataset.filtre;
+        boutons.forEach((b) => b.setAttribute('aria-pressed', String(b === bouton)));
+        section?.querySelectorAll<HTMLElement>('[data-type]').forEach((carte) => {
+          carte.hidden = filtre !== 'tout' && carte.dataset.type !== filtre;
+        });
+      })
+    );
+  });
+</script>
+
+<style>
+  .certifs {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--ink), var(--night) 30%);
+  }
+  .certifs__bignum {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    font-family: var(--font-serif);
+    font-size: 360px;
+    line-height: 1;
+    color: var(--ring);
+    pointer-events: none;
+  }
+  .certifs__inner {
+    position: relative;
+    padding-block: clamp(88px, 10vw, 150px) 40px;
+  }
+  .certifs__entete {
+    margin-top: 52px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .titre-section {
+    margin: 0;
+    font-size: clamp(42px, 5.4vw, 78px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .titre-section .serif {
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+  .certifs__note {
+    margin: 0;
+    max-width: 360px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .filtres {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filtres button {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .filtres button:hover {
+    border-color: var(--accent);
+  }
+  .filtres button[aria-pressed='true'] {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: var(--btn-text);
+  }
+
+  .galerie {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .carte {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: linear-gradient(170deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--shadow);
+    transition: transform 0.6s var(--ease-out), border-color 0.4s;
+  }
+  .carte[hidden] {
+    display: none;
+  }
+  .carte:hover {
+    transform: translateY(-6px);
+    border-color: rgba(92, 211, 230, 0.4);
+  }
+
+  .apercu {
+    position: relative;
+    height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: radial-gradient(260px 200px at 50% 35%, var(--glow), transparent 70%), var(--night);
+  }
+  .feuille {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: 152px;
+    height: 200px;
+    margin-left: -80px;
+    padding: 16px;
+    border-radius: 3px;
+    background: #e8e4da;
+    transform: rotate(-3deg);
+    box-shadow: 0 26px 44px -18px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow: hidden;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .carte:hover .feuille:not(.feuille--fond) {
+    transform: rotate(-1deg) translateY(-4px);
+  }
+  .feuille--fond {
+    top: 30px;
+    margin-left: -64px;
+    opacity: 0.3;
+    transform: rotate(5deg);
+  }
+  .feuille__sceau {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(10, 17, 32, 0.16);
+  }
+  .feuille__trait {
+    height: 3px;
+    width: 60%;
+    background: rgba(10, 17, 32, 0.16);
+  }
+  .feuille__trait--titre {
+    height: 5px;
+    width: 80%;
+  }
+  .feuille__trait--long {
+    width: 70%;
+  }
+  .feuille__trait--court {
+    width: 50%;
+  }
+  .feuille__filigrane {
+    position: absolute;
+    left: -24px;
+    top: 86px;
+    width: 200px;
+    transform: rotate(-34deg);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: rgba(10, 17, 32, 0.24);
+  }
+  .apercu__type,
+  .apercu__badge {
+    position: absolute;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .apercu__type {
+    top: 12px;
+    border: 1px solid var(--line);
+    letter-spacing: 0.06em;
+  }
+  .apercu__badge {
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .carte__corps {
+    flex: 1;
+    padding: 18px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .carte__organisme {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .carte__corps p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .carte__pied {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .carte__date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  @media (max-width: 820px) {
+    .certifs__bignum {
+      display: none;
+    }
+  }
+</style>

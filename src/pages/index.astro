@@ -1,12 +1,14 @@
 ---
-// Page d'accueil. Les sections sont ajoutées une par une :
-// Hero ✓ · Profil ✓ · Parcours ✓ · Expertise ✓ · Projets ✓ · Certifications · Contact
+// Page d'accueil complète :
+// Hero · Profil · Parcours · Expertise · Projets · Certifications · Contact
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Profil from '../components/Profil.astro';
 import Parcours from '../components/Parcours.astro';
 import Expertise from '../components/Expertise.astro';
 import Projets from '../components/Projets.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
 ---
 
 <BaseLayout>
@@ -15,14 +17,6 @@ import Projets from '../components/Projets.astro';
   <Parcours />
   <Expertise />
   <Projets />
-  <section class="container chantier" id="certifications">
-    <p class="mono-label">Sections suivantes en cours d'intégration</p>
-  </section>
+  <Certifications />
+  <Contact />
 </BaseLayout>
-
-<style>
-  .chantier {
-    padding-block: 96px;
-    text-align: center;
-  }
-</style>
