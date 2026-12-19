@@ -1,0 +1,572 @@
+---
+// Étude de cas — Système de détection d'intrusions (IDS) par machine learning.
+// Source : rapport de projet de fin d'études, Licence SMI, FS Meknès (soutenu le 23/06/2025).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const lienGithub = 'https://github.com/Samakoun-Dev/ids-nsl-kdd';
+
+const fiche = [
+  { label: 'Cadre', valeur: "Projet de fin d'études — Licence SMI, Faculté des Sciences de Meknès" },
+  { label: 'Période', valeur: 'Avril – juin 2025 · soutenu le 23 juin 2025' },
+  { label: 'Équipe', valeur: 'En binôme avec Mohamed Moustapha Mbow · encadré par Pr Brahim Aksasse' },
+  { label: 'Technologies', valeur: 'Python · scikit-learn · TensorFlow / Keras · pandas · NumPy · Matplotlib · Seaborn · Tkinter' },
+];
+
+const categories = [
+  { nom: 'DoS', texte: 'Rendre un service indisponible en le saturant de requêtes (ex. neptune, smurf).' },
+  { nom: 'Probe', texte: 'Reconnaissance du réseau pour repérer des vulnérabilités (ex. portsweep, satan).' },
+  { nom: 'R2L', texte: "Accès non autorisé depuis l'extérieur (ex. guess_passwd)." },
+  { nom: 'U2R', texte: 'Élévation de privilèges vers un accès administrateur (ex. buffer_overflow).' },
+];
+
+const pretraitement = [
+  { titre: 'Nettoyage', texte: 'Suppression des doublons et traitement des valeurs manquantes.' },
+  { titre: 'Encodage', texte: 'Conversion des variables non numériques (protocol_type, service, flag) par Label Encoding et One-Hot Encoding.' },
+  { titre: 'Normalisation', texte: 'Mise à l’échelle (Min-Max / standardisation), indispensable pour KNN et SVM.' },
+  { titre: 'Division', texte: '80 % des données pour l’entraînement, 20 % pour le test.' },
+];
+
+const modeles = [
+  { nom: 'Random Forest', texte: "Ensemble d'arbres de décision agrégés par vote majoritaire : robuste au bruit." },
+  { nom: 'SVM', texte: 'Recherche de l’hyperplan qui sépare au mieux les classes, avec fonctions noyaux.' },
+  { nom: 'KNN', texte: 'Classe une connexion selon ses K plus proches voisins dans l’espace des caractéristiques.' },
+  { nom: 'MLP', texte: 'Réseau de neurones multicouche entraîné par rétropropagation.' },
+];
+
+// Échantillon de 1 500 connexions du jeu de test (785 normales, 715 attaques)
+const resultats = [
+  { modele: 'Random Forest', accuracy: '100 %', fp: 0, fn: 0, temps: '93,75 ms', meilleur: true },
+  { modele: 'KNN', accuracy: '99,93 %', fp: 0, fn: 1, temps: '4 953,01 ms' },
+  { modele: 'MLP', accuracy: '99,67 %', fp: 1, fn: 4, temps: '31,25 ms' },
+  { modele: 'SVM', accuracy: '98,93 %', fp: 7, fn: 9, temps: '2 238,87 ms' },
+];
+
+const perspectives = [
+  'Combiner détection par signatures et par anomalies (approche hybride)',
+  'Explorer des modèles plus avancés : CNN, autoencodeurs, transformers',
+  'Apprentissage en ligne pour suivre l’évolution du trafic',
+  'Intégration à une API web sécurisée ou à un SIEM',
+  'Détection en temps réel et ouverture aux flux IoT',
+];
+---
+
+<BaseLayout
+  title="Étude de cas — Détection d'intrusions réseau par machine learning · Samakoun Kamissoko"
+  description="Projet de fin d'études : système de détection d'intrusions entraîné sur NSL-KDD, comparaison de Random Forest, KNN, SVM et MLP, interface d'analyse et rapport HTML."
+>
+  <article class="etude">
+    <header class="entete">
+      <div class="container">
+        <a href="/#projets" class="retour"><span aria-hidden="true">←</span> Retour aux projets</a>
+        <div class="kicker">
+          <span class="kicker__accent">Étude de cas 01</span>
+          <span class="pastille">Projet académique</span>
+        </div>
+        <h1 class="serif">Détection d'intrusions réseau par <em>machine learning</em></h1>
+        <p class="chapo">
+          Concevoir, implémenter et évaluer un système capable de distinguer une connexion réseau normale d'une
+          attaque, en comparant quatre modèles d'apprentissage supervisé entraînés sur le jeu de données NSL-KDD.
+        </p>
+        <dl class="fiche">
+          {
+            fiche.map((f) => (
+              <div>
+                <dt class="mono-label">{f.label}</dt>
+                <dd>{f.valeur}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="actions">
+          <a href={lienGithub} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            Présentation sur GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span>
+          </a>
+          <a href="#resultats" class="btn">Voir les résultats <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="bloc container" aria-labelledby="contexte">
+      <SectionHeader index="01" label="Contexte" />
+      <div class="deux-colonnes">
+        <h2 id="contexte">Pourquoi l'intelligence artificielle&#160;?</h2>
+        <div class="texte">
+          <p>
+            Les systèmes de détection d'intrusions classiques reposent sur des <strong>signatures</strong> : ils
+            reconnaissent très bien les attaques déjà connues, mais peinent face aux attaques inédites (zero-day) et
+            doivent être mis à jour en permanence.
+          </p>
+          <p>
+            L'approche retenue ici est la <strong>détection par anomalies</strong> : des modèles d'apprentissage
+            automatique apprennent à partir de connexions étiquetées à reconnaître un comportement suspect, même s'il
+            ne correspond à aucune signature répertoriée.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc container" aria-labelledby="donnees">
+      <SectionHeader index="02" label="Données" />
+      <div class="deux-colonnes">
+        <h2 id="donnees">Le jeu de données NSL-KDD</h2>
+        <div class="texte">
+          <p>
+            Référence académique en détection d'intrusions, NSL-KDD est une version corrigée de KDD Cup 99 (moins de
+            doublons, distribution plus équilibrée). Chaque connexion y est décrite par
+            <strong>41 caractéristiques</strong> — protocole, service, durée, volumes échangés, taux d'erreurs… — et
+            étiquetée normale ou attaque.
+          </p>
+          <ul class="chiffres">
+            <li><span class="serif">125 973</span> connexions d'entraînement</li>
+            <li><span class="serif">22 544</span> connexions de test</li>
+            <li><span class="serif">41</span> caractéristiques par connexion</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="grille-4">
+        {
+          categories.map((c) => (
+            <li class="carte">
+              <span class="carte__titre mono">{c.nom}</span>
+              <p>{c.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="bloc container" aria-labelledby="demarche">
+      <SectionHeader index="03" label="Démarche" />
+      <div class="deux-colonnes">
+        <h2 id="demarche">Du prétraitement à la comparaison</h2>
+        <div class="texte">
+          <ol class="etapes">
+            {
+              pretraitement.map((e, i) => (
+                <li>
+                  <span class="etapes__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <strong>{e.titre}</strong>
+                    <p>{e.texte}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+      <ul class="grille-4">
+        {
+          modeles.map((m) => (
+            <li class="carte">
+              <span class="carte__titre">{m.nom}</span>
+              <p>{m.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="bloc container" aria-labelledby="application">
+      <SectionHeader index="04" label="Application" />
+      <div class="deux-colonnes">
+        <h2 id="application">Une interface d'analyse</h2>
+        <div class="texte">
+          <p>
+            Une application de bureau développée avec <strong>Tkinter</strong> charge un fichier de connexions, laisse
+            choisir le modèle, puis affiche pour chaque connexion son verdict, le type d'attaque, sa catégorie et une
+            mesure de remédiation proposée. Les résultats sont exportés dans un <strong>rapport HTML</strong> lisible
+            dans le navigateur.
+          </p>
+        </div>
+      </div>
+      <figure class="capture">
+        <img
+          src="/images/projets/ids-interface.webp"
+          alt="Interface Tkinter de l'IDS : liste des connexions analysées avec verdict, type d'attaque, catégorie et remède ; modèle Random Forest sélectionné ; 3 000 connexions analysées, 1 586 normales et 1 414 attaques détectées."
+          width="1352"
+          height="616"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption><span>Fig. 01 — Analyse de 3 000 connexions avec Random Forest</span></figcaption>
+      </figure>
+      <figure class="capture">
+        <img
+          src="/images/projets/ids-rapport-html.webp"
+          alt="Rapport de détection d'intrusions au format HTML : tableau des connexions, normales sur fond vert et attaques sur fond rouge, avec type, catégorie et remède."
+          width="1323"
+          height="518"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption><span>Fig. 02 — Rapport de détection exporté en HTML</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" id="resultats" aria-labelledby="resultats-titre">
+      <SectionHeader index="05" label="Résultats" />
+      <div class="deux-colonnes">
+        <h2 id="resultats-titre">Comparaison des quatre modèles</h2>
+        <div class="texte">
+          <p>
+            Évaluation sur un échantillon de <strong>1 500 connexions</strong> du jeu de test (785 normales, 715
+            attaques). L'<em>accuracy</em> est le taux de connexions correctement classées ; un faux négatif est une
+            attaque non détectée, la plus coûteuse des erreurs pour un IDS.
+          </p>
+        </div>
+      </div>
+      <div class="tableau-wrap">
+        <table class="tableau">
+          <caption class="visually-hidden">Résultats des modèles sur 1 500 connexions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Modèle</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Faux positifs</th>
+              <th scope="col">Faux négatifs</th>
+              <th scope="col">Temps de test</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              resultats.map((r) => (
+                <tr class:list={{ meilleur: r.meilleur }}>
+                  <th scope="row">{r.modele}</th>
+                  <td class="serif nombre">{r.accuracy}</td>
+                  <td>{r.fp}</td>
+                  <td>{r.fn}</td>
+                  <td class="mono">{r.temps}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Sur un échantillon plus large de 3 000 connexions (1 586 normales, 1 414 attaques), Random Forest conserve une
+        accuracy de 100 % en 140,74 ms.
+      </p>
+    </section>
+
+    <section class="bloc container" aria-labelledby="analyse">
+      <SectionHeader index="06" label="Analyse" />
+      <div class="deux-colonnes">
+        <h2 id="analyse">Lecture critique</h2>
+        <div class="texte">
+          <p>
+            <strong>Random Forest</strong> obtient le meilleur compromis : aucune erreur sur les échantillons testés et
+            un temps d'exécution court. <strong>MLP</strong> est le plus rapide et généralise bien.
+            <strong>KNN</strong> est très précis mais lent à la prédiction, car il compare chaque connexion à
+            l'ensemble des données. <strong>SVM</strong> commet le plus d'erreurs et se montre sensible aux variations
+            de distribution.
+          </p>
+          <p>
+            Ces scores sont à lire avec recul : ils sont mesurés sur des échantillons du jeu de test NSL-KDD, un jeu
+            de référence académique. Un score parfait peut traduire un surapprentissage, et les performances ne sont
+            pas garanties sur le trafic réel d'une entreprise, plus varié et plus récent.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc container" aria-labelledby="perspectives">
+      <SectionHeader index="07" label="Perspectives" />
+      <div class="deux-colonnes">
+        <h2 id="perspectives">Pour aller plus loin</h2>
+        <ul class="liste-tirets texte">
+          {perspectives.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <nav class="container pied" aria-label="Navigation de l'étude de cas">
+      <a href="/#projets" class="btn"><span aria-hidden="true">←</span> Tous les projets</a>
+      <a href="/#contact" class="btn btn--primary">Me contacter</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .etude {
+    background: linear-gradient(180deg, var(--ink), var(--night) 30%, var(--ink));
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .entete {
+    padding-block: 48px 72px;
+    background: radial-gradient(900px 500px at 85% 10%, var(--glow), transparent 60%);
+    border-bottom: 1px solid var(--line);
+  }
+  .retour {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .retour:hover {
+    color: var(--accent);
+  }
+  .kicker {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .kicker__accent {
+    color: var(--accent);
+  }
+  .pastille {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+  }
+  h1 {
+    max-width: 1000px;
+    margin: 24px 0 0;
+    font-size: clamp(44px, 6.4vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    color: var(--accent);
+  }
+  .chapo {
+    max-width: 760px;
+    margin: 28px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .fiche {
+    margin: 44px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .fiche div {
+    padding: 20px 24px 0 0;
+  }
+  .fiche dd {
+    margin: 6px 0 0;
+    font-size: 15px;
+  }
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bloc {
+    padding-block: 88px 0;
+  }
+  .deux-colonnes {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 72px;
+  }
+  h2 {
+    flex: 0 1 340px;
+    margin: 0;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .texte {
+    flex: 1 1 520px;
+    min-width: 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .texte p {
+    margin: 0 0 16px;
+  }
+  .texte strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .chiffres {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    font-size: 14px;
+  }
+  .chiffres li {
+    display: flex;
+    flex-direction: column;
+  }
+  .chiffres .serif {
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .grille-4 {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .carte {
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--shadow);
+  }
+  .carte__titre {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .carte p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .etapes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .etapes li {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .etapes li:first-child {
+    padding-top: 0;
+  }
+  .etapes__num {
+    padding-top: 3px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .etapes p {
+    margin: 4px 0 0;
+    font-size: 15px;
+  }
+
+  .capture {
+    margin: 40px 0 0;
+  }
+  .capture img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+  }
+  .capture figcaption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .tableau-wrap {
+    margin-top: 40px;
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .tableau {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background: var(--panel);
+    font-size: 15px;
+  }
+  .tableau th,
+  .tableau td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .tableau thead th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: var(--panel-hi);
+  }
+  .tableau tbody tr:last-child th,
+  .tableau tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .tableau tbody th {
+    font-weight: 500;
+  }
+  .tableau .nombre {
+    font-size: 24px;
+  }
+  .tableau tr.meilleur th,
+  .tableau tr.meilleur .nombre {
+    color: var(--accent);
+  }
+  .note {
+    margin: 16px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .liste-tirets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .liste-tirets li {
+    position: relative;
+    padding: 12px 0 12px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .liste-tirets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.45em;
+    width: 12px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 88px 104px;
+  }
+</style>

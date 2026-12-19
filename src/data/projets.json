@@ -9,8 +9,8 @@
     "technologies": [
       "Python",
       "scikit-learn",
-      "pandas",
       "TensorFlow",
+      "pandas",
       "Tkinter"
     ],
     "vedette": true,

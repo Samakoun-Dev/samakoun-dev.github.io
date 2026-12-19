@@ -63,20 +63,17 @@ const dev = import.meta.env.DEV;
                 <p>{vedette.data.resume}</p>
               </div>
               <p class="technos">{vedette.data.technologies.join(' · ')}</p>
-              {(vedette.data.lien || dev) && (
+              {(
                 <div class="actions">
-                  {dev && (
-                    <a href="#projets" class="btn btn--primary">
-                      Lire l'étude de cas <span aria-hidden="true">→</span>
-                    </a>
-                  )}
+                  <a href={`/projets/${vedette.id}/`} class="btn btn--primary">
+                    Lire l'étude de cas <span aria-hidden="true">→</span>
+                  </a>
                   {vedette.data.lien && (
                     <a href={vedette.data.lien} class="btn" target="_blank" rel="noopener noreferrer">
                       Présentation sur GitHub <span aria-hidden="true">↗</span>
                       <span class="visually-hidden"> (nouvel onglet)</span>
                     </a>
                   )}
-                  {dev && <span class="todo">[ Développement — page d'étude de cas à venir ]</span>}
                 </div>
               )}
             </div>
