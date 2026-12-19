@@ -1,0 +1,413 @@
+---
+// Section (04) — Projets : projet phare en étude de cas, puis liste des autres projets.
+// Les données viennent de src/data/projets.json.
+import { getCollection } from 'astro:content';
+import SectionHeader from './SectionHeader.astro';
+import { publics, formaterPeriode } from '../lib/contenu';
+
+const projets = publics(await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const vedette = projets.find((p) => p.data.vedette);
+const autres = projets.filter((p) => !p.data.vedette);
+
+// Architecture du projet IDS (schéma de la carte vedette)
+const etapes = [
+  { num: '01', nom: 'Données', detail: 'NSL-KDD' },
+  { num: '02', nom: 'Prétraitement', detail: null },
+  { num: '03', nom: 'Modèles comparés', modeles: ['RF', 'KNN', 'SVM', 'MLP'] },
+  { num: '04', nom: 'Analyse', detail: 'Interface Tkinter' },
+  { num: '05', nom: 'Sortie', detail: 'Rapport HTML' },
+];
+
+// Résultats réels : à renseigner quand vous les aurez transmis (ex. { modele: 'Random Forest', valeur: '…', mesure: 'Précision' })
+const resultats: { modele: string; valeur: string; mesure: string }[] = [];
+const dev = import.meta.env.DEV;
+---
+
+<section id="projets" class="projets" aria-labelledby="projets-titre">
+  <div class="projets__bignum" aria-hidden="true">04</div>
+  <div class="container projets__inner">
+    <SectionHeader index="04" label="Projets" />
+    <h2 id="projets-titre" class="titre-section">
+      Projets <span class="serif">informatiques</span>
+    </h2>
+
+    {
+      vedette && (
+        <article class="vedette">
+          <div class="vedette__haut">
+            <span class="vedette__kicker">Étude de cas 01</span>
+            <span class="pastille">Projet académique</span>
+            <span class="vedette__meta">
+              {vedette.data.cadre}
+              {vedette.data.fin && ` · ${formaterPeriode(vedette.data.debut, vedette.data.fin)}`}
+            </span>
+          </div>
+
+          <div class="vedette__corps">
+            <div class="vedette__texte">
+              <h3 class="serif">
+                Détection d'intrusions réseau par <em>machine learning</em>
+              </h3>
+              <div class="bloc">
+                <div class="mono-label">Objectif</div>
+                <p>Concevoir un système de détection d'intrusions fondé sur le machine learning.</p>
+              </div>
+              <div class="bloc">
+                <div class="mono-label">Démarche</div>
+                <p>{vedette.data.resume}</p>
+              </div>
+              <p class="technos">{vedette.data.technologies.join(' · ')}</p>
+              {dev && (
+                <div class="actions">
+                  <a href="#projets" class="btn btn--primary">
+                    Lire l'étude de cas <span aria-hidden="true">→</span>
+                  </a>
+                  <span class="todo">[ Développement — page d'étude de cas et lien GitHub à venir ]</span>
+                </div>
+              )}
+            </div>
+
+            <figure class="schema" aria-label="Architecture du système de détection d'intrusions">
+              {etapes.map((e, i) => (
+                <>
+                  {i > 0 && <span class:list={['schema__lien', { 'schema__lien--accent': i === 2 || i === 3 }]} aria-hidden="true" />}
+                  <div class:list={['schema__etape', { 'schema__etape--accent': e.modeles }]}>
+                    <div class="schema__ligne">
+                      <span>
+                        <span class="schema__num">{e.num} </span>
+                        {e.nom}
+                      </span>
+                      {e.detail && <span class="schema__detail">{e.detail}</span>}
+                    </div>
+                    {e.modeles && (
+                      <div class="schema__modeles">
+                        {e.modeles.map((m) => (
+                          <span>{m}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              ))}
+            </figure>
+          </div>
+
+          {
+            (resultats.length > 0 || dev) && (
+              <div class="resultats">
+                {resultats.length > 0
+                  ? resultats.map((r) => (
+                      <div class="resultat">
+                        <div class="mono-label">{r.modele}</div>
+                        <div class="resultat__valeur serif">{r.valeur}</div>
+                        <div class="resultat__mesure">{r.mesure}</div>
+                      </div>
+                    ))
+                  : ['Random Forest', 'KNN', 'SVM', 'MLP'].map((m) => (
+                      <div class="resultat">
+                        <div class="mono-label">{m}</div>
+                        <div class="resultat__valeur serif">—</div>
+                        <div class="resultat__mesure">[ Développement — résultat réel à fournir ]</div>
+                      </div>
+                    ))}
+              </div>
+            )
+          }
+        </article>
+      )
+    }
+
+    {
+      autres.length > 0 && (
+        <div class="liste">
+          <div class="bandeau">
+            <span>Autres projets</span>
+            <span>Académiques et personnels</span>
+          </div>
+          <ul>
+            {autres.map((p, i) => (
+              <li class="projet">
+                <span class="projet__num">{String(i + 2).padStart(2, '0')}</span>
+                <div class="projet__principal">
+                  <h3>{p.data.titre}</h3>
+                  <p>{p.data.resume}</p>
+                </div>
+                <div class="projet__meta">
+                  <span class="projet__cadre">{p.data.cadre}</span>
+                  <span class="projet__technos">{p.data.technologies.join(' · ')}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .projets {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--night), var(--ink) 30%);
+  }
+  .projets__bignum {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    font-family: var(--font-serif);
+    font-size: 360px;
+    line-height: 1;
+    color: var(--ring);
+    pointer-events: none;
+  }
+  .projets__inner {
+    position: relative;
+    padding-block: clamp(88px, 10vw, 150px) 40px;
+  }
+  .titre-section {
+    margin: 52px 0 0;
+    font-size: clamp(42px, 5.4vw, 78px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .titre-section .serif {
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+
+  .vedette {
+    margin-top: 56px;
+    padding: clamp(26px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line-strong);
+    background: radial-gradient(800px 420px at 100% 0%, var(--glow), transparent 60%),
+      linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--shadow);
+  }
+  .vedette__haut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .vedette__kicker {
+    color: var(--accent);
+  }
+  .vedette__meta {
+    color: var(--dim);
+  }
+  .pastille {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+  }
+  .vedette__corps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+  }
+  .vedette__texte {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .vedette h3 {
+    margin: 0;
+    font-size: clamp(38px, 4.6vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .vedette h3 em {
+    color: var(--accent);
+  }
+  .bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bloc p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .technos {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--dim);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+  }
+  .todo {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  .schema {
+    flex: 1 1 360px;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .schema__etape {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ink);
+  }
+  .schema__etape--accent {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .schema__ligne {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .schema__num {
+    color: var(--dim);
+  }
+  .schema__detail {
+    color: var(--muted);
+  }
+  .schema__modeles {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+  }
+  .schema__modeles span {
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .schema__lien {
+    align-self: center;
+    width: 1px;
+    height: 22px;
+    background: var(--line-strong);
+  }
+  .schema__lien--accent {
+    background: var(--accent);
+  }
+
+  .resultats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .resultat {
+    padding: 24px 20px 0 0;
+  }
+  .resultat__valeur {
+    font-size: 42px;
+    line-height: 1.2;
+  }
+  .resultat__mesure {
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .liste {
+    margin-top: 72px;
+  }
+  .bandeau {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .liste ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .projet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.35s, padding 0.35s;
+  }
+  .projet:hover {
+    background: rgba(92, 211, 230, 0.045);
+    padding-left: 20px;
+  }
+  .projet__num {
+    flex: 0 0 40px;
+    padding-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .projet__principal {
+    flex: 2 1 380px;
+    min-width: 0;
+  }
+  .projet__principal h3 {
+    margin: 0;
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .projet__principal p {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .projet__meta {
+    flex: 1 1 220px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  .projet__cadre {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .projet__technos {
+    font-size: 14px;
+    color: var(--dim);
+  }
+
+  @media (max-width: 820px) {
+    .projets__bignum {
+      display: none;
+    }
+    .projet:hover {
+      padding-left: 0;
+    }
+  }
+</style>
