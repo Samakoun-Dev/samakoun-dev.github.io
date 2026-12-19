@@ -56,6 +56,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         } catch (e) {}
       })();
     </script>
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          data-goatcounter="https://samakoun.goatcounter.com/count"
+          async
+          src="https://gc.zgo.at/count.js"
+        ></script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
