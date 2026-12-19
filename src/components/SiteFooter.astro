@@ -5,7 +5,11 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer__inner">
     <span>© {year} Samakoun Kamissoko</span>
-    <span>Sans cookies publicitaires · Accessible · Mentions légales</span>
+    <span class="footer__liens">
+      <span>Sans cookies</span>
+      <span aria-hidden="true">·</span>
+      <a href="/mentions-legales/">Mentions légales &amp; confidentialité</a>
+    </span>
   </div>
 </footer>
 
@@ -18,11 +22,25 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
     padding-block: 30px;
     font-family: var(--font-mono);
     font-size: 11.5px;
     letter-spacing: 0.06em;
     color: var(--dim);
+  }
+  .footer__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer__liens a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer__liens a:hover {
+    color: var(--accent);
   }
 </style>
