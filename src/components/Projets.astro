@@ -7,7 +7,23 @@ import { publics, formaterPeriode } from '../lib/contenu';
 
 const projets = publics(await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 const vedette = projets.find((p) => p.data.vedette);
-const autres = projets.filter((p) => !p.data.vedette);
+const lab = projets.find((p) => p.id === 'lab-active-directory');
+const autres = projets.filter((p) => !p.data.vedette && p.id !== 'lab-active-directory');
+
+// Lab Active Directory (2e carte) : étapes et chiffres constatés pendant le lab (décembre 2026)
+const etapesLab = [
+  { num: '01', nom: 'Hyper-V et réseau', detail: 'LAB-NAT · 192.168.10.0/24' },
+  { num: '02', nom: 'SRV-DC01', detail: 'AD DS · DNS · DHCP' },
+  { num: '03', nom: 'Automatisation PowerShell', modeles: ['Comptes', 'Partages', 'AGDLP'] },
+  { num: '04', nom: 'Stratégies de groupe', detail: 'Lecteurs · Restrictions' },
+  { num: '05', nom: 'PC-CLIENT01', detail: 'Tests utilisateur' },
+];
+const chiffresLab = [
+  { libelle: 'Comptes', valeur: '8', mesure: 'créés par script depuis un CSV' },
+  { libelle: 'Partages', valeur: '5', mesure: 'droits NTFS selon AGDLP' },
+  { libelle: 'GPO', valeur: '2', mesure: 'lecteurs réseau · restriction' },
+  { libelle: 'Tests', valeur: '5 / 5', mesure: 'validés avec un compte utilisateur' },
+];
 
 // Architecture du projet IDS (schéma de la carte vedette)
 const etapes = [
@@ -132,6 +148,86 @@ const dev = import.meta.env.DEV;
     }
 
     {
+      lab && (
+        <article class="vedette vedette--suivante">
+          <div class="vedette__haut">
+            <span class="vedette__kicker">Étude de cas 02</span>
+            <span class="pastille">Projet personnel</span>
+            <span class="vedette__meta">
+              {lab.data.cadre}
+              {lab.data.fin && ` · ${formaterPeriode(lab.data.debut, lab.data.fin)}`}
+            </span>
+          </div>
+
+          <div class="vedette__corps">
+            <div class="vedette__texte">
+              <h3 class="serif">
+                Une infrastructure <em>Active Directory</em> de bout en bout
+              </h3>
+              <div class="bloc">
+                <div class="mono-label">Objectif</div>
+                <p>Construire et sécuriser l'infrastructure Windows d'une entreprise fictive de quatre services.</p>
+              </div>
+              <div class="bloc">
+                <div class="mono-label">Démarche</div>
+                <p>{lab.data.resume}</p>
+              </div>
+              <p class="technos">{lab.data.technologies.join(' · ')}</p>
+              <div class="actions">
+                <a href={`/projets/${lab.id}/`} class="btn btn--primary">
+                  Lire l'étude de cas <span aria-hidden="true">→</span>
+                </a>
+                {lab.data.lien && (
+                  <a href={lab.data.lien} class="btn" target="_blank" rel="noopener noreferrer">
+                    Scripts sur GitHub <span aria-hidden="true">↗</span>
+                    <span class="visually-hidden"> (nouvel onglet)</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <figure class="schema" aria-label="Étapes du lab Active Directory">
+              {etapesLab.map((e, i) => (
+                <>
+                  {i > 0 && <span class:list={['schema__lien', { 'schema__lien--accent': i === 2 || i === 3 }]} aria-hidden="true" />}
+                  <div class:list={['schema__etape', { 'schema__etape--accent': e.modeles }]}>
+                    <div class="schema__ligne">
+                      <span>
+                        <span class="schema__num">{e.num} </span>
+                        {e.nom}
+                      </span>
+                      {e.detail && <span class="schema__detail">{e.detail}</span>}
+                    </div>
+                    {e.modeles && (
+                      <div class="schema__modeles">
+                        {e.modeles.map((m) => (
+                          <span>{m}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              ))}
+            </figure>
+          </div>
+
+          <div class="resultats__bloc">
+            <div class="mono-label">Chiffres clés — constatés pendant le lab</div>
+            <div class="resultats">
+              {chiffresLab.map((c) => (
+                <div class="resultat">
+                  <div class="mono-label">{c.libelle}</div>
+                  <div class="resultat__valeur serif">{c.valeur}</div>
+                  <div class="resultat__mesure">{c.mesure}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      )
+    }
+
+    {
       autres.length > 0 && (
         <div class="liste">
           <div class="bandeau">
@@ -141,7 +237,7 @@ const dev = import.meta.env.DEV;
           <ul>
             {autres.map((p, i) => (
               <li class="projet">
-                <span class="projet__num">{String(i + 2).padStart(2, '0')}</span>
+                <span class="projet__num">{String(i + (lab ? 3 : 2)).padStart(2, '0')}</span>
                 <div class="projet__principal">
                   <h3>{p.data.titre}</h3>
                   <p>{p.data.resume}</p>
@@ -212,6 +308,9 @@ const dev = import.meta.env.DEV;
     background: radial-gradient(800px 420px at 100% 0%, var(--glow), transparent 60%),
       linear-gradient(160deg, var(--panel-hi), var(--panel));
     box-shadow: var(--shadow);
+  }
+  .vedette--suivante {
+    margin-top: 32px;
   }
   .vedette__haut {
     display: flex;
@@ -316,7 +415,8 @@ const dev = import.meta.env.DEV;
   .schema__modeles {
     margin-top: 12px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 8px;
     text-align: center;
   }
