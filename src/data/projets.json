@@ -99,15 +99,32 @@
     "affichage": "oui"
   },
   {
-    "id": "modelisation-uml",
-    "titre": "Modélisation et conception UML",
-    "cadre": "Projet académique",
-    "resume": "Diagrammes UML représentant les fonctionnalités, les interactions et la structure d'applications.",
+    "id": "bibliotheque-django",
+    "titre": "Bibliothèque en ligne avec Django",
+    "cadre": "Projet de génie logiciel en équipe de 4 — Licence SMI",
+    "fin": "2024-07",
+    "resume": "Conception et réalisation d'une bibliothèque en ligne avec Django : lecteurs (réservation, emprunt, renouvellement, demande de nouveaux livres), bibliothécaire (gestion du catalogue) et administrateur (gestion des comptes). Ma contribution : les diagrammes UML de cas d'utilisation et de classes, et la présentation du projet.",
     "technologies": [
-      "UML"
+      "UML",
+      "Django",
+      "EdrawMax"
+    ],
+    "ordre": 5.5,
+    "statut": "document",
+    "affichage": "oui"
+  },
+  {
+    "id": "uml-maison-retraite",
+    "titre": "Modélisation UML d'une maison de retraite médicalisée",
+    "cadre": "Projet académique en binôme — Licence SMI",
+    "fin": "2024-12",
+    "resume": "Analyse et conception d'un système de suivi des patients (repas, activités, médicaments, soins), de facturation mensuelle et de consultation par les proches : diagrammes de cas d'utilisation, de classes, de séquence, d'états-transitions et d'activités, avec la description textuelle détaillée d'un cas d'utilisation.",
+    "technologies": [
+      "UML",
+      "Enterprise Architect"
     ],
     "ordre": 6,
-    "statut": "confirme",
+    "statut": "document",
     "affichage": "oui"
   },
   {
