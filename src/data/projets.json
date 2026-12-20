@@ -20,6 +20,26 @@
     "lien": "https://github.com/Samakoun-Dev/ids-nsl-kdd"
   },
   {
+    "id": "lab-active-directory",
+    "titre": "Lab Active Directory sous Hyper-V",
+    "cadre": "Projet personnel — laboratoire",
+    "debut": "2026-12",
+    "fin": "2026-12",
+    "resume": "Infrastructure Windows d'une entreprise fictive virtualisée sous Hyper-V : contrôleur de domaine Windows Server 2022 (AD DS, DNS, DHCP), poste Windows 11 joint au domaine, comptes et partages créés par scripts PowerShell, droits AGDLP et stratégies de groupe, testés avec un compte utilisateur.",
+    "technologies": [
+      "Windows Server 2022",
+      "Active Directory",
+      "PowerShell",
+      "GPO",
+      "Hyper-V"
+    ],
+    "ordre": 2,
+    "statut": "confirme",
+    "affichage": "oui",
+    "lien": "https://github.com/Samakoun-Dev/lab-active-directory",
+    "etude": true
+  },
+  {
     "id": "scylla-dat",
     "titre": "Projet Scylla — Dossier d'architecture technique",
     "cadre": "Projet académique — épreuve EC01, certification ASRC-27 (Bloc 1)",

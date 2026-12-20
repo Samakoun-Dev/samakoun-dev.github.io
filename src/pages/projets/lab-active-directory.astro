@@ -1,0 +1,565 @@
+---
+// Étude de cas — Lab Active Directory sous Hyper-V (projet personnel, décembre 2026).
+// Source : rapport de projet et captures réalisées pendant le lab.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const lienGithub = 'https://github.com/Samakoun-Dev/lab-active-directory';
+const img = (f: string) => `/images/projets/lab-ad/${f}`;
+
+const fiche = [
+  { label: 'Cadre', valeur: 'Projet personnel — environnement de laboratoire' },
+  { label: 'Période', valeur: 'Décembre 2026' },
+  { label: 'Machines', valeur: 'SRV-DC01 (Windows Server 2022) · PC-CLIENT01 (Windows 11 Entreprise)' },
+  { label: 'Technologies', valeur: 'Hyper-V · AD DS · DNS · DHCP · PowerShell · GPO · NTFS / SMB' },
+];
+
+const adressage = [
+  { element: 'Réseau du lab', adresse: '192.168.10.0/24' },
+  { element: 'Passerelle (hôte, NAT)', adresse: '192.168.10.1' },
+  { element: 'SRV-DC01 — DC, DNS, DHCP', adresse: '192.168.10.10 (fixe)' },
+  { element: 'Plage DHCP des postes', adresse: '192.168.10.100 – 200' },
+  { element: 'Domaine', adresse: 'lab.local (LAB)' },
+];
+
+const etapes = [
+  { titre: 'Hyper-V et réseau', texte: 'Activation d’Hyper-V, commutateur interne LAB-NAT et traduction d’adresses vers Internet.' },
+  { titre: 'Contrôleur de domaine', texte: 'Windows Server 2022, adresse fixe, forêt lab.local avec DNS intégré et redirecteurs.' },
+  { titre: 'DHCP', texte: 'Serveur autorisé dans AD, étendue LAB-Postes avec passerelle, DNS et suffixe du domaine.' },
+  { titre: 'Annuaire', texte: 'OU par service, redirection des nouveaux ordinateurs vers l’OU Ordinateurs.' },
+  { titre: 'Poste client', texte: 'Windows 11 avec TPM virtuel, adresse reçue par DHCP, jonction au domaine.' },
+];
+
+const securite = [
+  { regle: 'Mots de passe', detail: '12 caractères minimum, complexité, 90 jours, historique de 10' },
+  { regle: 'Verrouillage', detail: '5 tentatives erronées → compte bloqué 15 minutes' },
+  { regle: 'U_Lecteurs_Reseau', detail: 'S: pour Commun, T: pour le service, par ciblage de groupe' },
+  { regle: 'U_Restriction_PanneauConfig', detail: 'Panneau de configuration bloqué hors service Informatique' },
+];
+
+const tests = [
+  { test: 'Session avec un compte du domaine', resultat: 'whoami → lab\\s.dubois' },
+  { test: 'Lecteurs réseau', resultat: 'Commun (S:) et Comptabilite (T:) uniquement' },
+  { test: 'Restriction par GPO', resultat: 'Panneau de configuration bloqué' },
+  { test: 'Cloisonnement AGDLP', resultat: 'Accès refusé à \\\\SRV-DC01\\Direction' },
+  { test: 'Verrouillage de compte', resultat: 'BadLogonCount 5 · LockedOut True' },
+];
+
+const incidents = [
+  { titre: 'Ping OK, TCP en échec', texte: 'Le ping et le DNS passaient, pas le TCP. Un second chemin réseau (Default Switch) a isolé le problème au NAT du lab ; contourné pour activer Windows, non bloquant pour AD.' },
+  { titre: 'Compte verrouillé', texte: 'BadLogonCount à 5 sur le contrôleur : les tentatives arrivaient, la saisie était faussée par une disposition de clavier différente. Déverrouillage et réinitialisation depuis le serveur.' },
+  { titre: 'Poste introuvable', texte: 'Joint au domaine sous un nom automatique (DESKTOP-…). Identifié avec Get-ADComputer, renommé avec Rename-Computer et les identifiants du domaine.' },
+  { titre: 'Connexion refusée en RDP', texte: 'La session étendue Hyper-V passe par le Bureau à distance, réservé par défaut aux administrateurs. Passage en session de base.' },
+];
+
+const perspectives = [
+  'Second contrôleur de domaine et basculement DHCP',
+  'Résolution du NAT, puis mises à jour centralisées (WSUS)',
+  'Sauvegarde et restauration de l’état système du contrôleur',
+  'Pare-feu pfSense entre le lab et Internet',
+  'Collecte et surveillance des journaux de sécurité',
+];
+---
+
+<BaseLayout
+  title="Étude de cas — Lab Active Directory sous Hyper-V · Samakoun Kamissoko"
+  description="Projet personnel : infrastructure Active Directory virtualisée sous Hyper-V avec Windows Server 2022, DNS, DHCP, scripts PowerShell, droits AGDLP et stratégies de groupe."
+>
+  <article class="etude">
+    <header class="entete">
+      <div class="container">
+        <a href="/#projets" class="retour"><span aria-hidden="true">←</span> Retour aux projets</a>
+        <div class="kicker">
+          <span class="kicker__accent">Étude de cas 02</span>
+          <span class="pastille">Projet personnel</span>
+        </div>
+        <h1 class="serif">Une infrastructure <em>Active Directory</em> de bout en bout</h1>
+        <p class="chapo">
+          Construire sur un seul ordinateur le réseau d'une petite entreprise fictive de quatre services : contrôleur de
+          domaine, adressage automatique, comptes et partages créés par script, droits cloisonnés par service et
+          stratégies de groupe, puis tout vérifier avec un vrai compte utilisateur.
+        </p>
+        <dl class="fiche">
+          {
+            fiche.map((f) => (
+              <div>
+                <dt class="mono-label">{f.label}</dt>
+                <dd>{f.valeur}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="actions">
+          <a href={lienGithub} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            Scripts et README sur GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span>
+          </a>
+          <a href="#tests" class="btn">Voir les tests <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="bloc container" aria-labelledby="architecture">
+      <SectionHeader index="01" label="Architecture" />
+      <div class="deux-colonnes">
+        <h2 id="architecture">Deux machines, un réseau privé</h2>
+        <div class="texte">
+          <p>
+            Tout tourne sous <strong>Hyper-V</strong>. Le serveur et le poste client sont branchés sur un commutateur
+            virtuel interne ; l'hôte leur sert de passerelle vers Internet par traduction d'adresses.
+          </p>
+          <ul class="chiffres">
+            {adressage.map((a) => <li><span class="mono">{a.adresse}</span>{a.element}</li>)}
+          </ul>
+        </div>
+      </div>
+      <figure class="capture capture--clair">
+        <img src={img('architecture.svg')} alt="Schéma : Internet, passerelle NAT 192.168.10.1 sur l'hôte, commutateur LAB-NAT, SRV-DC01 en 192.168.10.10 et PC-CLIENT01 en 192.168.10.100." width="760" height="480" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 01 — Architecture du lab</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" aria-labelledby="infrastructure">
+      <SectionHeader index="02" label="Mise en œuvre" />
+      <div class="deux-colonnes">
+        <h2 id="infrastructure">De l'hyperviseur au poste</h2>
+        <div class="texte">
+          <ol class="etapes">
+            {
+              etapes.map((e, i) => (
+                <li>
+                  <span class="etapes__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <strong>{e.titre}</strong>
+                    <p>{e.texte}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc container" aria-labelledby="automatisation">
+      <SectionHeader index="03" label="Automatisation" />
+      <div class="deux-colonnes">
+        <h2 id="automatisation">Comptes et partages par script</h2>
+        <div class="texte">
+          <p>
+            <strong>Creer-Utilisateurs.ps1</strong> lit un fichier CSV, comme celui qu'enverrait un service RH, et crée
+            chaque compte dans l'OU de son service, avec un identifiant normalisé, son groupe global et un changement de
+            mot de passe imposé. Relancé, il ne crée aucun doublon.
+          </p>
+          <p>
+            <strong>Creer-Partages.ps1</strong> applique la méthode <strong>AGDLP</strong> : les comptes sont dans des
+            groupes globaux par service, membres de groupes de domaine local qui reçoivent les droits NTFS. L'héritage est
+            coupé, les comptes système sont désignés par leur SID, et l'énumération basée sur l'accès masque les dossiers
+            interdits.
+          </p>
+        </div>
+      </div>
+      <div class="galerie">
+        <figure class="capture">
+          <img src={img('utilisateurs.webp')} alt="PowerShell : huit comptes créés par le script, puis liste des utilisateurs avec leur service." width="972" height="808" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 02 — 8 comptes créés depuis le CSV</span></figcaption>
+        </figure>
+        <figure class="capture">
+          <img src={img('partages.webp')} alt="PowerShell : cinq partages créés, chacun relié à son groupe de domaine local." width="987" height="827" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 03 — 5 partages selon AGDLP</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloc container" aria-labelledby="securite">
+      <SectionHeader index="04" label="Sécurité" />
+      <div class="deux-colonnes">
+        <h2 id="securite">Règles et stratégies de groupe</h2>
+        <ul class="liste-tirets texte">
+          {securite.map((r) => <li><strong>{r.regle}</strong> — {r.detail}</li>)}
+        </ul>
+      </div>
+      <figure class="capture">
+        <img src={img('mappages.webp')} alt="Éditeur de GPO : lecteur S: vers Commun et quatre lecteurs T: vers les dossiers des services." width="985" height="680" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 04 — Mappages de lecteurs ciblés par groupe</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" id="tests" aria-labelledby="tests-titre">
+      <SectionHeader index="05" label="Tests" />
+      <div class="deux-colonnes">
+        <h2 id="tests-titre">Validé avec un compte de la Comptabilité</h2>
+        <div class="texte">
+          <p>Tests réalisés avec <strong>lab\s.dubois</strong>, connectée sur PC-CLIENT01.</p>
+        </div>
+      </div>
+      <div class="tableau-wrap">
+        <table class="tableau">
+          <caption class="visually-hidden">Tests de validation du lab</caption>
+          <thead>
+            <tr><th scope="col">Test</th><th scope="col">Résultat</th></tr>
+          </thead>
+          <tbody>
+            {tests.map((t) => <tr><th scope="row">{t.test}</th><td class="mono">✓ {t.resultat}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <figure class="capture">
+        <img src={img('test-lecteurs.webp')} alt="Session lab\s.dubois : dans Ce PC, seuls Commun (S:) et Comptabilite (T:) apparaissent." width="1000" height="595" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 05 — Seuls les lecteurs du service apparaissent</span></figcaption>
+      </figure>
+      <div class="galerie">
+        <figure class="capture">
+          <img src={img('test-restriction.webp')} alt="Message : cette opération a été annulée en raison de restrictions sur cet ordinateur." width="780" height="240" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 06 — Panneau de configuration bloqué</span></figcaption>
+        </figure>
+        <figure class="capture">
+          <img src={img('test-refus.webp')} alt="Message : Windows ne peut pas accéder à \\SRV-DC01\Direction, vous n'avez pas l'autorisation." width="740" height="330" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 07 — Accès refusé au dossier Direction</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloc container" aria-labelledby="depannage">
+      <SectionHeader index="06" label="Dépannage" />
+      <div class="deux-colonnes">
+        <h2 id="depannage">Quatre incidents, quatre diagnostics</h2>
+        <div class="texte">
+          <p>
+            Pour chacun : observer le symptôme, recueillir des informations avec les outils du système, isoler la cause,
+            corriger, vérifier.
+          </p>
+        </div>
+      </div>
+      <ul class="grille-4">
+        {
+          incidents.map((c) => (
+            <li class="carte">
+              <span class="carte__titre">{c.titre}</span>
+              <p>{c.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <figure class="capture">
+        <img src={img('verrouillage.webp')} alt="PowerShell sur le contrôleur : compte s.dubois avec BadLogonCount 5 et LockedOut True." width="979" height="900" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 08 — Le verrouillage après 5 erreurs, constaté en conditions réelles</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" aria-labelledby="perspectives">
+      <SectionHeader index="07" label="Perspectives" />
+      <div class="deux-colonnes">
+        <h2 id="perspectives">Pour aller plus loin</h2>
+        <ul class="liste-tirets texte">
+          {perspectives.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <nav class="container pied" aria-label="Navigation de l'étude de cas">
+      <a href="/#projets" class="btn"><span aria-hidden="true">←</span> Tous les projets</a>
+      <a href="/#contact" class="btn btn--primary">Me contacter</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .etude {
+    background: linear-gradient(180deg, var(--ink), var(--night) 30%, var(--ink));
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .entete {
+    padding-block: 48px 72px;
+    background: radial-gradient(900px 500px at 85% 10%, var(--glow), transparent 60%);
+    border-bottom: 1px solid var(--line);
+  }
+  .retour {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .retour:hover {
+    color: var(--accent);
+  }
+  .kicker {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .kicker__accent {
+    color: var(--accent);
+  }
+  .pastille {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+  }
+  h1 {
+    max-width: 1000px;
+    margin: 24px 0 0;
+    font-size: clamp(44px, 6.4vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    color: var(--accent);
+  }
+  .chapo {
+    max-width: 760px;
+    margin: 28px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .fiche {
+    margin: 44px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .fiche div {
+    padding: 20px 24px 0 0;
+  }
+  .fiche dd {
+    margin: 6px 0 0;
+    font-size: 15px;
+  }
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bloc {
+    padding-block: 88px 0;
+  }
+  .deux-colonnes {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 72px;
+  }
+  h2 {
+    flex: 0 1 340px;
+    margin: 0;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .texte {
+    flex: 1 1 520px;
+    min-width: 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .texte p {
+    margin: 0 0 16px;
+  }
+  .texte strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .chiffres {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    font-size: 14px;
+  }
+  .chiffres li {
+    display: flex;
+    flex-direction: column;
+  }
+  .chiffres .serif {
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .grille-4 {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .carte {
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--shadow);
+  }
+  .carte__titre {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .carte p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .etapes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .etapes li {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .etapes li:first-child {
+    padding-top: 0;
+  }
+  .etapes__num {
+    padding-top: 3px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .etapes p {
+    margin: 4px 0 0;
+    font-size: 15px;
+  }
+
+  .capture {
+    margin: 40px 0 0;
+  }
+  .capture img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+  }
+  .capture figcaption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .tableau-wrap {
+    margin-top: 40px;
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .tableau {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background: var(--panel);
+    font-size: 15px;
+  }
+  .tableau th,
+  .tableau td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .tableau thead th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: var(--panel-hi);
+  }
+  .tableau tbody tr:last-child th,
+  .tableau tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .tableau tbody th {
+    font-weight: 500;
+  }
+  .tableau .nombre {
+    font-size: 24px;
+  }
+  .tableau tr.meilleur th,
+  .tableau tr.meilleur .nombre {
+    color: var(--accent);
+  }
+  .note {
+    margin: 16px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .liste-tirets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .liste-tirets li {
+    position: relative;
+    padding: 12px 0 12px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .liste-tirets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.45em;
+    width: 12px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 88px 104px;
+  }
+</style>
+
+<style>
+  .galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0 24px;
+  }
+  .galerie .capture {
+    margin-top: 40px;
+  }
+  .capture--clair img {
+    background: #ffffff;
+  }
+  .chiffres .mono {
+    font-size: 18px;
+    color: var(--text);
+  }
+</style>

@@ -149,6 +149,16 @@ const dev = import.meta.env.DEV;
                 <div class="projet__meta">
                   <span class="projet__cadre">{p.data.cadre}</span>
                   <span class="projet__technos">{p.data.technologies.join(' · ')}</span>
+                  {(p.data.etude || p.data.lien) && (
+                    <span class="projet__liens">
+                      {p.data.etude && <a href={`/projets/${p.id}/`}>Étude de cas <span aria-hidden="true">→</span></a>}
+                      {p.data.lien && (
+                        <a href={p.data.lien} target="_blank" rel="noopener noreferrer">
+                          GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span>
+                        </a>
+                      )}
+                    </span>
+                  )}
                 </div>
               </li>
             ))}
@@ -379,6 +389,26 @@ const dev = import.meta.env.DEV;
   .projet:hover {
     background: rgba(92, 211, 230, 0.045);
     padding-left: 20px;
+  }
+  .projet__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .projet__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--accent);
+  }
+  .projet__liens a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .projet__num {
     flex: 0 0 40px;
