@@ -40,6 +40,26 @@
     "etude": true
   },
   {
+    "id": "packet-tracer-panne",
+    "titre": "Diagnostic d'une panne de sous-réseau sous Cisco Packet Tracer",
+    "cadre": "Projet personnel — simulation",
+    "debut": "2026-12",
+    "fin": "2026-12",
+    "resume": "Réseau local simulé (un switch Cisco 2960, quatre PC) : panne provoquée en plaçant un poste dans un autre sous-réseau, diagnostic par couches avec ping et ipconfig, explication du rôle du masque et de la passerelle, puis correction et vérification.",
+    "technologies": [
+      "Cisco Packet Tracer",
+      "IPv4",
+      "Sous-réseaux",
+      "Switch 2960",
+      "Diagnostic"
+    ],
+    "ordre": 2.2,
+    "statut": "confirme",
+    "affichage": "oui",
+    "lien": "https://github.com/Samakoun-Dev/packet-tracer-panne",
+    "etude": true
+  },
+  {
     "id": "scylla-dat",
     "titre": "Projet Scylla — Dossier d'architecture technique",
     "cadre": "Projet académique — épreuve EC01, certification ASRC-27 (Bloc 1)",

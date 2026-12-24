@@ -1,0 +1,576 @@
+---
+// Étude de cas — Diagnostic d'une panne de sous-réseau avec Cisco Packet Tracer (projet personnel, décembre 2026).
+// Source : rapport de projet et captures réalisées pendant la simulation.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const lienGithub = 'https://github.com/Samakoun-Dev/packet-tracer-panne';
+const img = (f: string) => `/images/projets/packet-tracer/${f}`;
+
+const fiche = [
+  { label: 'Cadre', valeur: 'Projet personnel — simulation' },
+  { label: 'Période', valeur: 'Décembre 2026' },
+  { label: 'Matériel simulé', valeur: '1 switch Cisco 2960-24TT · 4 PC · câbles cuivre droits' },
+  { label: 'Outils', valeur: 'Cisco Packet Tracer 9.2.0 · ping · ipconfig' },
+];
+
+const adressage = [
+  { element: 'Réseau local', adresse: '192.168.10.0/24' },
+  { element: 'PC0 à PC3', adresse: '.1 à .4' },
+  { element: 'Masque', adresse: '255.255.255.0' },
+  { element: 'Passerelle', adresse: 'aucune' },
+];
+
+const etapes = [
+  { titre: 'Réseau de référence', texte: 'Câblage en étoile vers le switch, adressage statique, puis ping de PC0 vers les trois autres PC : 0 % de perte.' },
+  { titre: 'Panne provoquée', texte: 'L’adresse de PC3 passe de 192.168.10.4 à 192.168.20.4, masque inchangé.' },
+  { titre: 'Symptômes', texte: '100 % de perte entre PC3 et le reste du réseau, dans les deux sens, alors que sa liaison reste verte.' },
+  { titre: 'Diagnostic', texte: 'Couche physique d’abord, puis comparaison des configurations IP avec ipconfig.' },
+  { titre: 'Solution', texte: 'PC3 revient en 192.168.10.4 : les pings repassent à 0 % de perte dans les deux sens.' },
+];
+
+const symptomes = [
+  { test: 'PC0 → 192.168.10.4 (ancienne adresse de PC3)', resultat: '✗ Request timed out · 100 % de perte' },
+  { test: 'PC0 → 192.168.20.4 (nouvelle adresse de PC3)', resultat: '✗ Request timed out · 100 % de perte' },
+  { test: 'PC3 → 192.168.10.1 (PC0)', resultat: '✗ Request timed out · 100 % de perte' },
+];
+
+const comparaison = [
+  { parametre: 'Adresse IPv4', pc0: '192.168.10.1', pc3: '192.168.20.4' },
+  { parametre: 'Masque', pc0: '255.255.255.0', pc3: '255.255.255.0' },
+  { parametre: 'Réseau déduit', pc0: '192.168.10.0/24', pc3: '192.168.20.0/24' },
+  { parametre: 'Passerelle', pc0: 'aucune', pc3: 'aucune' },
+];
+
+const competences = [
+  'Adressage IPv4, masque de sous-réseau et réseau d’appartenance',
+  'Câblage et rôle d’un switch de niveau 2',
+  'Tests de connectivité avec ping, lecture de la configuration avec ipconfig',
+  'Méthode de diagnostic par couches, du physique vers la configuration',
+  'Documentation d’un incident : symptômes, cause, solution, vérification',
+];
+---
+
+<BaseLayout
+  title="Étude de cas — Diagnostic d'une panne de sous-réseau · Samakoun Kamissoko"
+  description="Projet personnel sous Cisco Packet Tracer : un switch, quatre PC, une panne de sous-réseau provoquée, diagnostiquée par couches avec ping et ipconfig, puis corrigée."
+>
+  <article class="etude">
+    <header class="entete">
+      <div class="container">
+        <a href="/#projets" class="retour"><span aria-hidden="true">←</span> Retour aux projets</a>
+        <div class="kicker">
+          <span class="kicker__accent">Étude de cas 03</span>
+          <span class="pastille">Projet personnel</span>
+        </div>
+        <h1 class="serif">Branché, mais <em>plus de réseau</em> : diagnostiquer une panne de sous-réseau</h1>
+        <p class="chapo">
+          Construire un petit réseau local sous Cisco Packet Tracer, provoquer volontairement une panne en déplaçant un poste
+          dans un autre sous-réseau, puis la diagnostiquer méthodiquement, l'expliquer et la corriger, comme on le ferait en
+          support.
+        </p>
+        <dl class="fiche">
+          {
+            fiche.map((f) => (
+              <div>
+                <dt class="mono-label">{f.label}</dt>
+                <dd>{f.valeur}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="actions">
+          <a href={lienGithub} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            Fichier .pkt et README sur GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span>
+          </a>
+          <a href="/docs/rapport-packet-tracer-panne.pdf" class="btn" target="_blank" rel="noopener">
+            Rapport complet (PDF) <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span>
+          </a>
+          <a href="#diagnostic" class="btn">Voir le diagnostic <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="bloc container" aria-labelledby="architecture">
+      <SectionHeader index="01" label="Architecture" />
+      <div class="deux-colonnes">
+        <h2 id="architecture">Un switch, quatre PC, un seul réseau</h2>
+        <div class="texte">
+          <p>
+            Les quatre PC sont reliés en étoile à un <strong>switch Cisco 2960-24TT</strong>, de niveau 2, par des câbles
+            cuivre droits. Ils partagent le même sous-réseau, sans routeur ni passerelle.
+          </p>
+          <ul class="chiffres">
+            {adressage.map((a) => <li><span class="mono">{a.adresse}</span>{a.element}</li>)}
+          </ul>
+        </div>
+      </div>
+      <figure class="capture capture--clair">
+        <img src={img('topologie.svg')} alt="Schéma : un switch Cisco 2960-24TT relié à PC0, PC1, PC2 et PC3, en 192.168.10.1 à 192.168.10.4, sur les ports Fa0/1 à Fa0/4." width="760" height="340" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 01 — Topologie du réseau de référence</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" aria-labelledby="demarche">
+      <SectionHeader index="02" label="Démarche" />
+      <div class="deux-colonnes">
+        <h2 id="demarche">Construire, casser, réparer</h2>
+        <div class="texte">
+          <ol class="etapes">
+            {
+              etapes.map((e, i) => (
+                <li>
+                  <span class="etapes__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <strong>{e.titre}</strong>
+                    <p>{e.texte}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+      <figure class="capture">
+        <img src={img('pings-ok.webp')} alt="Invite de commandes de PC0 : quatre réponses sur quatre de 192.168.10.2, 192.168.10.3 et 192.168.10.4, 0 % de perte." width="829" height="838" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 02 — Réseau de référence : 0 % de perte vers les trois PC</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" aria-labelledby="panne">
+      <SectionHeader index="03" label="Panne" />
+      <div class="deux-colonnes">
+        <h2 id="panne">Le câble est vert, rien ne passe</h2>
+        <div class="texte">
+          <p>
+            Après le passage de PC3 en <strong>192.168.20.4</strong>, plus aucun échange ne passe entre PC3 et le reste du
+            réseau. Pourtant, sa liaison reste verte aux deux extrémités : pour l'utilisateur, le poste est branché mais
+            « n'a plus réseau ».
+          </p>
+        </div>
+      </div>
+      <div class="tableau-wrap">
+        <table class="tableau">
+          <caption class="visually-hidden">Tests réalisés pendant la panne</caption>
+          <thead>
+            <tr><th scope="col">Test</th><th scope="col">Résultat</th></tr>
+          </thead>
+          <tbody>
+            {symptomes.map((t) => <tr><th scope="row">{t.test}</th><td class="mono">{t.resultat}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="galerie">
+        <figure class="capture">
+          <img src={img('panne-pc0.webp')} alt="Invite de commandes de PC0 : Request timed out vers 192.168.10.4 et vers 192.168.20.4, 100 % de perte." width="871" height="850" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 03 — PC0 ne joint plus PC3</span></figcaption>
+        </figure>
+        <figure class="capture">
+          <img src={img('panne-pc3.webp')} alt="Invite de commandes de PC3 : Request timed out vers 192.168.10.1, 100 % de perte." width="859" height="853" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 04 — PC3 ne joint plus PC0</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloc container" id="diagnostic" aria-labelledby="diagnostic-titre">
+      <SectionHeader index="04" label="Diagnostic" />
+      <div class="deux-colonnes">
+        <h2 id="diagnostic-titre">Deux postes, deux réseaux</h2>
+        <div class="texte">
+          <p>
+            <strong>Couche physique</strong> : les voyants sont verts, le câble et le port fonctionnent. La panne n'est pas
+            matérielle.
+          </p>
+          <p>
+            <strong>Configuration IP</strong> : <span class="mono">ipconfig</span> sur PC0 puis sur PC3 montre que les deux
+            postes ne sont plus dans le même réseau, et qu'aucun n'a de passerelle.
+          </p>
+        </div>
+      </div>
+      <div class="tableau-wrap">
+        <table class="tableau">
+          <caption class="visually-hidden">Comparaison des configurations IP de PC0 et PC3</caption>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">PC0</th><th scope="col">PC3</th></tr>
+          </thead>
+          <tbody>
+            {comparaison.map((c) => <tr><th scope="row">{c.parametre}</th><td class="mono">{c.pc0}</td><td class="mono">{c.pc3}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="galerie">
+        <figure class="capture">
+          <img src={img('ipconfig-pc0.webp')} alt="ipconfig sur PC0 : 192.168.10.1, masque 255.255.255.0, passerelle 0.0.0.0." width="866" height="841" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 05 — ipconfig sur PC0</span></figcaption>
+        </figure>
+        <figure class="capture">
+          <img src={img('ipconfig-pc3.webp')} alt="ipconfig sur PC3 : 192.168.20.4, masque 255.255.255.0, passerelle 0.0.0.0." width="877" height="833" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 06 — ipconfig sur PC3</span></figcaption>
+        </figure>
+      </div>
+      <div class="deux-colonnes">
+        <h2>Pourquoi le paquet ne part pas</h2>
+        <div class="texte">
+          <p>
+            Avant d'envoyer un paquet, un PC compare l'adresse de destination à son propre réseau grâce à son masque. Même
+            réseau : il l'envoie directement à travers le switch. Autre réseau : il la confie à sa
+            <strong>passerelle par défaut</strong>, un routeur. Ici, aucun PC n'en a : le paquet n'est jamais envoyé.
+          </p>
+          <p>
+            Le switch travaille au niveau 2 : il transmet les trames, mais ne fait pas passer les paquets d'un réseau IP à un
+            autre. Être branché sur le même switch ne suffit donc pas.
+          </p>
+        </div>
+      </div>
+      <figure class="capture capture--clair">
+        <img src={img('decision.svg')} alt="Schéma : PC0 envoie vers 192.168.20.4 ; destination dans mon réseau ? non ; passerelle configurée ? non ; paquet non envoyé, Request timed out." width="760" height="300" loading="lazy" decoding="async" />
+        <figcaption><span>Fig. 07 — La décision d'un PC avant l'envoi d'un paquet</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc container" aria-labelledby="solution">
+      <SectionHeader index="05" label="Solution" />
+      <div class="deux-colonnes">
+        <h2 id="solution">Retour dans le bon sous-réseau</h2>
+        <div class="texte">
+          <p>
+            PC3 repasse en <strong>192.168.10.4</strong>. Les pings reviennent à 0 % de perte dans les deux sens, sans
+            toucher au switch ni au câblage : la panne venait uniquement de la configuration IP du poste.
+          </p>
+        </div>
+      </div>
+      <div class="galerie">
+        <figure class="capture">
+          <img src={img('solution-pc0.webp')} alt="Invite de commandes de PC0 : quatre réponses de 192.168.10.4, 0 % de perte." width="858" height="841" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 08 — PC0 joint de nouveau PC3</span></figcaption>
+        </figure>
+        <figure class="capture">
+          <img src={img('solution-pc3.webp')} alt="Invite de commandes de PC3 : quatre réponses de 192.168.10.1, 0 % de perte." width="863" height="856" loading="lazy" decoding="async" />
+          <figcaption><span>Fig. 09 — PC3 joint de nouveau PC0</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloc container" aria-labelledby="competences">
+      <SectionHeader index="06" label="Bilan" />
+      <div class="deux-colonnes">
+        <h2 id="competences">Compétences mobilisées</h2>
+        <div class="texte">
+          <ul class="liste-tirets">
+            {competences.map((c) => <li>{c}</li>)}
+          </ul>
+          <p class="note">
+            Pour aller plus loin : garder PC3 dans un autre réseau, et les faire communiquer en ajoutant un routeur et une
+            passerelle par défaut sur chaque poste.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="container pied" aria-label="Navigation de l'étude de cas">
+      <a href="/#projets" class="btn"><span aria-hidden="true">←</span> Tous les projets</a>
+      <a href="/#contact" class="btn btn--primary">Me contacter</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .etude {
+    background: linear-gradient(180deg, var(--ink), var(--night) 30%, var(--ink));
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .entete {
+    padding-block: 48px 72px;
+    background: radial-gradient(900px 500px at 85% 10%, var(--glow), transparent 60%);
+    border-bottom: 1px solid var(--line);
+  }
+  .retour {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .retour:hover {
+    color: var(--accent);
+  }
+  .kicker {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .kicker__accent {
+    color: var(--accent);
+  }
+  .pastille {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+  }
+  h1 {
+    max-width: 1000px;
+    margin: 24px 0 0;
+    font-size: clamp(44px, 6.4vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    color: var(--accent);
+  }
+  .chapo {
+    max-width: 760px;
+    margin: 28px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .fiche {
+    margin: 44px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .fiche div {
+    padding: 20px 24px 0 0;
+  }
+  .fiche dd {
+    margin: 6px 0 0;
+    font-size: 15px;
+  }
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bloc {
+    padding-block: 88px 0;
+  }
+  .deux-colonnes {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 72px;
+  }
+  h2 {
+    flex: 0 1 340px;
+    margin: 0;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .texte {
+    flex: 1 1 520px;
+    min-width: 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .texte p {
+    margin: 0 0 16px;
+  }
+  .texte strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .chiffres {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    font-size: 14px;
+  }
+  .chiffres li {
+    display: flex;
+    flex-direction: column;
+  }
+  .chiffres .serif {
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .grille-4 {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .carte {
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--shadow);
+  }
+  .carte__titre {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .carte p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .etapes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .etapes li {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .etapes li:first-child {
+    padding-top: 0;
+  }
+  .etapes__num {
+    padding-top: 3px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .etapes p {
+    margin: 4px 0 0;
+    font-size: 15px;
+  }
+
+  .capture {
+    margin: 40px 0 0;
+  }
+  .capture img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+  }
+  .capture figcaption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .tableau-wrap {
+    margin-top: 40px;
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .tableau {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background: var(--panel);
+    font-size: 15px;
+  }
+  .tableau th,
+  .tableau td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .tableau thead th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: var(--panel-hi);
+  }
+  .tableau tbody tr:last-child th,
+  .tableau tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .tableau tbody th {
+    font-weight: 500;
+  }
+  .tableau .nombre {
+    font-size: 24px;
+  }
+  .tableau tr.meilleur th,
+  .tableau tr.meilleur .nombre {
+    color: var(--accent);
+  }
+  .note {
+    margin: 16px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .liste-tirets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .liste-tirets li {
+    position: relative;
+    padding: 12px 0 12px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .liste-tirets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.45em;
+    width: 12px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 88px 104px;
+  }
+</style>
+
+<style>
+  .galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0 24px;
+  }
+  .galerie .capture {
+    margin-top: 40px;
+  }
+  .capture--clair img {
+    background: #ffffff;
+  }
+  .chiffres .mono {
+    font-size: 18px;
+    color: var(--text);
+  }
+</style>
