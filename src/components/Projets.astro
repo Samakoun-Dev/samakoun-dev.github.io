@@ -9,7 +9,25 @@ const projets = publics(await getCollection('projets')).sort((a, b) => a.data.or
 const vedette = projets.find((p) => p.data.vedette);
 const lab = projets.find((p) => p.id === 'lab-active-directory');
 const pt = projets.find((p) => p.id === 'packet-tracer-panne');
-const autres = projets.filter((p) => !p.data.vedette && p.id !== 'lab-active-directory' && p.id !== 'packet-tracer-panne');
+const gw = projets.find((p) => p.id === 'packet-tracer-passerelle');
+const autres = projets.filter(
+  (p) => !p.data.vedette && !['lab-active-directory', 'packet-tracer-panne', 'packet-tracer-passerelle'].includes(p.id)
+);
+
+// Packet Tracer, passerelle (4e carte) : étapes et chiffres constatés pendant la simulation (décembre 2026)
+const etapesGw = [
+  { num: '01', nom: 'Routeur 2911', detail: 'Gig0/0 · Gig0/1' },
+  { num: '02', nom: 'Deux réseaux', detail: 'LAN A · LAN B' },
+  { num: '03', nom: 'Panne volontaire', detail: 'passerelle PC3 → .250' },
+  { num: '04', nom: 'Diagnostic', modeles: ['ping', 'TTL', 'ipconfig'] },
+  { num: '05', nom: 'Correction', detail: 'passerelle PC3 → .254' },
+];
+const chiffresGw = [
+  { libelle: 'Réseaux', valeur: '2', mesure: 'reliés par un routeur Cisco 2911' },
+  { libelle: 'TTL', valeur: '127', mesure: 'preuve du passage par le routeur' },
+  { libelle: 'Pendant la panne', valeur: '100 %', mesure: 'de perte entre PC0 et PC3' },
+  { libelle: 'Après correction', valeur: '0 %', mesure: 'de perte, dans les deux sens' },
+];
 
 // Packet Tracer (3e carte) : étapes et chiffres constatés pendant la simulation (décembre 2026)
 const etapesPt = [
@@ -324,6 +342,86 @@ const dev = import.meta.env.DEV;
     }
 
     {
+      gw && (
+        <article class="vedette vedette--suivante">
+          <div class="vedette__haut">
+            <span class="vedette__kicker">Étude de cas 04</span>
+            <span class="pastille">Projet personnel</span>
+            <span class="vedette__meta">
+              {gw.data.cadre}
+              {gw.data.fin && ` · ${formaterPeriode(gw.data.debut, gw.data.fin)}`}
+            </span>
+          </div>
+
+          <div class="vedette__corps">
+            <div class="vedette__texte">
+              <h3 class="serif">
+                Le routeur répond, <em>mais rien ne sort</em>
+              </h3>
+              <div class="bloc">
+                <div class="mono-label">Objectif</div>
+                <p>Relier deux réseaux par un routeur, provoquer une erreur de passerelle sur un poste, puis la diagnostiquer sans tomber dans le piège du ping qui réussit.</p>
+              </div>
+              <div class="bloc">
+                <div class="mono-label">Démarche</div>
+                <p>{gw.data.resume}</p>
+              </div>
+              <p class="technos">{gw.data.technologies.join(' · ')}</p>
+              <div class="actions">
+                <a href={`/projets/${gw.id}/`} class="btn btn--primary">
+                  Lire l'étude de cas <span aria-hidden="true">→</span>
+                </a>
+                {gw.data.lien && (
+                  <a href={gw.data.lien} class="btn" target="_blank" rel="noopener noreferrer">
+                    Fichier .pkt sur GitHub <span aria-hidden="true">↗</span>
+                    <span class="visually-hidden"> (nouvel onglet)</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <figure class="schema" aria-label="Étapes du projet de panne de passerelle">
+              {etapesGw.map((e, i) => (
+                <>
+                  {i > 0 && <span class:list={['schema__lien', { 'schema__lien--accent': i === 3 || i === 4 }]} aria-hidden="true" />}
+                  <div class:list={['schema__etape', { 'schema__etape--accent': e.modeles }]}>
+                    <div class="schema__ligne">
+                      <span>
+                        <span class="schema__num">{e.num} </span>
+                        {e.nom}
+                      </span>
+                      {e.detail && <span class="schema__detail">{e.detail}</span>}
+                    </div>
+                    {e.modeles && (
+                      <div class="schema__modeles">
+                        {e.modeles.map((m) => (
+                          <span>{m}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              ))}
+            </figure>
+          </div>
+
+          <div class="resultats__bloc">
+            <div class="mono-label">Chiffres clés — constatés pendant la simulation</div>
+            <div class="resultats">
+              {chiffresGw.map((c) => (
+                <div class="resultat">
+                  <div class="mono-label">{c.libelle}</div>
+                  <div class="resultat__valeur serif">{c.valeur}</div>
+                  <div class="resultat__mesure">{c.mesure}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      )
+    }
+
+    {
       autres.length > 0 && (
         <div class="liste">
           <div class="bandeau">
@@ -333,7 +431,7 @@ const dev = import.meta.env.DEV;
           <ul>
             {autres.map((p, i) => (
               <li class="projet">
-                <span class="projet__num">{String(i + 2 + (lab ? 1 : 0) + (pt ? 1 : 0)).padStart(2, '0')}</span>
+                <span class="projet__num">{String(i + 2 + (lab ? 1 : 0) + (pt ? 1 : 0) + (gw ? 1 : 0)).padStart(2, '0')}</span>
                 <div class="projet__principal">
                   <h3>{p.data.titre}</h3>
                   <p>{p.data.resume}</p>

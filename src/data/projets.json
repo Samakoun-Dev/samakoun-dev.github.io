@@ -60,6 +60,26 @@
     "etude": true
   },
   {
+    "id": "packet-tracer-passerelle",
+    "titre": "Diagnostic d'une panne de passerelle sous Cisco Packet Tracer",
+    "cadre": "Projet personnel — simulation",
+    "debut": "2026-12",
+    "fin": "2026-12",
+    "resume": "Deux réseaux reliés par un routeur Cisco 2911 configuré en ligne de commande : passerelle par défaut erronée sur un poste, diagnostic par élimination avec ping, TTL et ipconfig, puis correction et vérification dans les deux sens.",
+    "technologies": [
+      "Cisco Packet Tracer",
+      "Routeur 2911",
+      "Cisco IOS",
+      "IPv4",
+      "Passerelle par défaut"
+    ],
+    "ordre": 2.3,
+    "statut": "confirme",
+    "affichage": "oui",
+    "lien": "https://github.com/Samakoun-Dev/packet-tracer-passerelle",
+    "etude": true
+  },
+  {
     "id": "scylla-dat",
     "titre": "Projet Scylla — Dossier d'architecture technique",
     "cadre": "Projet académique — épreuve EC01, certification ASRC-27 (Bloc 1)",
